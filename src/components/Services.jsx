@@ -1,6 +1,6 @@
 import { useGSAP } from '@gsap/react'
 import { animateBatch, animateWithGsap } from '../utils/animations';
-import { capabilities, services } from '../constants';
+import { capabilities, onlinePayments, services } from '../constants';
 import { getServicePage } from '../content/services';
 import { useLanguage } from '../i18n/LanguageContext';
 import { ArrowRightIcon } from './Icons';
@@ -38,7 +38,7 @@ const Services = () => {
               >
                 <div className="flex items-center justify-between gap-3 mb-3 md:mb-4">
                   <span className="text-forge text-sm font-semibold">{String(i + 1).padStart(2, '0')}</span>
-                  {servicePage.checkout && <span className="chip !bg-forge/15 !text-forge-light">{t('checkout.online')}</span>}
+                  {onlinePayments && servicePage.checkout && <span className="chip !bg-forge/15 !text-forge-light">{t('checkout.online')}</span>}
                 </div>
                 <h3 className={`font-semibold mb-3 ${isFeatured ? 'text-3xl md:text-4xl max-w-lg' : 'text-2xl'}`}>{tr(service.title)}</h3>
                 <p className={`text-gray leading-relaxed mb-5 md:mb-6 ${isFeatured ? 'md:text-lg max-w-xl' : ''}`}>{tr(service.description)}</p>

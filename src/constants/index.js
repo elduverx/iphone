@@ -1,7 +1,9 @@
 // Contenido de la web. Todo texto visible va como { es, en }.
 // Los valores marcados con TODO son placeholders: reemplázalos por los reales.
 
-import { BRAND_NAME, SITE_URL } from "./site";
+import { BRAND_NAME, ONLINE_PAYMENTS, SITE_URL } from "./site";
+
+export const onlinePayments = ONLINE_PAYMENTS;
 import { getServicePage } from "../content/services";
 import { formatPrice } from "../utils";
 
@@ -417,17 +419,27 @@ export const faqs = [
 export const pricingFaqs = [
   {
     q: { es: "¿Los precios incluyen IVA?", en: "Do prices include tax?" },
-    a: {
-      es: "No, se muestran sin IVA. Al pagar, Stripe calcula el impuesto según tu país; si eres empresa de otro país de la UE con NIF-IVA válido, se aplica la inversión del sujeto pasivo.",
-      en: "No, prices are shown before tax. Any applicable tax is calculated at checkout based on your country.",
-    },
+    a: onlinePayments
+      ? {
+          es: "No, se muestran sin IVA. Al pagar, Stripe calcula el impuesto según tu país; si eres empresa de otro país de la UE con NIF-IVA válido, se aplica la inversión del sujeto pasivo.",
+          en: "No, prices are shown before tax. Any applicable tax is calculated at checkout based on your country.",
+        }
+      : {
+          es: "No, se muestran sin IVA. La factura lleva el IVA que corresponda; si eres empresa de otro país de la UE con NIF-IVA válido, se aplica la inversión del sujeto pasivo.",
+          en: "No, prices are shown before tax. Any applicable tax is added to the invoice based on your country.",
+        },
   },
   {
     q: { es: "¿Cómo se paga?", en: "How do I pay?" },
-    a: {
-      es: "Los servicios de precio cerrado, online con tarjeta, Apple Pay o Google Pay a través de Stripe. Los proyectos a medida, por fases, según el presupuesto cerrado que te enviamos tras la llamada.",
-      en: "Fixed-price services, online by card, Apple Pay or Google Pay through Stripe. Custom projects, in phases, following the fixed quote we send you after the call.",
-    },
+    a: onlinePayments
+      ? {
+          es: "Los servicios de precio cerrado, online con tarjeta, Apple Pay o Google Pay a través de Stripe. Los proyectos a medida, por fases, según el presupuesto cerrado que te enviamos tras la llamada.",
+          en: "Fixed-price services, online by card, Apple Pay or Google Pay through Stripe. Custom projects, in phases, following the fixed quote we send you after the call.",
+        }
+      : {
+          es: "Por transferencia bancaria, con factura. Los servicios de precio cerrado, al empezar; los proyectos a medida, por fases, según el presupuesto cerrado que te enviamos tras la llamada.",
+          en: "By bank transfer, against an invoice. Fixed-price services when we start; custom projects in phases, following the fixed quote we send you after the call.",
+        },
   },
   {
     q: { es: "¿Y si mi caso necesita más de lo contratado?", en: "What if my case needs more than I bought?" },
@@ -445,10 +457,15 @@ export const pricingFaqs = [
   },
   {
     q: { es: "¿Recibo factura?", en: "Do I get an invoice?" },
-    a: {
-      es: "Sí. Al pagar recibes por email el justificante y la factura, con tu NIF si lo indicas.",
-      en: "Yes. After paying you receive the receipt and invoice by email, with your tax ID if you provide it.",
-    },
+    a: onlinePayments
+      ? {
+          es: "Sí. Al pagar recibes por email el justificante y la factura, con tu NIF si lo indicas.",
+          en: "Yes. After paying you receive the receipt and invoice by email, with your tax ID if you provide it.",
+        }
+      : {
+          es: "Sí. Te la enviamos por email, con tu NIF.",
+          en: "Yes. We email it to you, with your tax ID.",
+        },
   },
   {
     q: { es: "¿Por qué los proyectos son \"desde\"?", en: "Why are projects priced \"from\"?" },
@@ -470,7 +487,7 @@ export const footerLinks = [
   { id: "privacy", to: "/privacidad", label: { es: "Privacidad", en: "Privacy" } },
   { id: "cookies", to: "/cookies", label: { es: "Cookies", en: "Cookies" } },
   { id: "terms", to: "/condiciones", label: { es: "Condiciones de contratación", en: "Terms of sale" } },
-];
+].filter((link) => onlinePayments || link.id !== "terms");
 
 // Testimonios de clientes (con su permiso). Vacío = la sección no se muestra.
 // Formato: { quote: { es, en }, name: "Nombre", role: { es, en }, company: "Empresa" }

@@ -3,7 +3,7 @@ import { useLocation, useParams } from 'react-router-dom';
 import { useGSAP } from '@gsap/react';
 import { getServicePage, servicePages } from '../content/services';
 import { getCasePage } from '../content/cases';
-import { brand, publishedApps, showPrices } from '../constants';
+import { brand, onlinePayments, publishedApps, showPrices } from '../constants';
 import { useLanguage } from '../i18n/LanguageContext';
 import { localizePath } from '../i18n/paths';
 import { priceText as formatPriceText } from '../utils';
@@ -93,7 +93,7 @@ const ServicePage = () => {
           <p role="status" className="mb-6 max-w-xl rounded-2xl border border-white/15 bg-white/[0.06] px-4 py-3 text-sm text-gray-200">{t('checkout.cancelled')}</p>
         )}
         <PriceTag price={page.price} className="text-xl md:text-2xl text-gray-200 mb-6" />
-        {page.checkout ? (
+        {onlinePayments && page.checkout ? (
           // precio cerrado: se puede pagar ya o solicitar información primero
           <div className="flex flex-wrap items-start gap-3">
             <BuyButton page={page} />
@@ -106,7 +106,7 @@ const ServicePage = () => {
           </div>
         )}
         <p className="flex flex-wrap gap-x-5 gap-y-2 mt-5 text-sm text-gray-200">
-          {(page.checkout ? [t('checkout.secure'), t('checkout.invoice'), t('checkout.scope')] : [t('contact.free'), t('contact.reply')]).map((item) => (
+          {(onlinePayments && page.checkout ? [t('checkout.secure'), t('checkout.invoice'), t('checkout.scope')] : [t('contact.free'), t('contact.reply')]).map((item) => (
             <span key={item} className="flex items-center gap-1.5"><CheckIcon width={16} height={16} />{item}</span>
           ))}
         </p>

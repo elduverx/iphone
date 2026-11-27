@@ -1,5 +1,5 @@
 import { useGSAP } from '@gsap/react';
-import { brand, pricingFaqs, services } from '../constants';
+import { brand, onlinePayments, pricingFaqs, services } from '../constants';
 import { getServicePage } from '../content/services';
 import { useLanguage } from '../i18n/LanguageContext';
 import { localizePath } from '../i18n/paths';
@@ -55,20 +55,20 @@ const Pricing = () => {
   return (
     <>
       <Seo title={t('pricing.title')} description={description} path="/precios" jsonLd={[catalogLd, breadcrumbLd(crumbs, lang), faqLd(faqs)]} />
-      <PageHeader crumbs={crumbs} eyebrow={t('pricing.eyebrow')} title={t('pricing.h1')} subtitle={t('pricing.subtitle')} />
+      <PageHeader crumbs={crumbs} eyebrow={t('pricing.eyebrow')} title={t('pricing.h1')} subtitle={t(onlinePayments ? 'pricing.subtitle' : 'pricing.subtitleRequest')} />
 
       {/* precio cerrado: se contratan y pagan online */}
       <section className="sm:px-10 px-5 pb-20">
         <div className="screen-max-width">
-          <h2 className="text-3xl md:text-4xl font-semibold">{t('pricing.onlineTitle')}</h2>
-          <p className="text-gray-200 text-lg mt-2 mb-10 max-w-2xl">{t('pricing.onlineSubtitle')}</p>
+          <h2 className="text-3xl md:text-4xl font-semibold">{t(onlinePayments ? 'pricing.onlineTitle' : 'pricing.fixedTitle')}</h2>
+          <p className="text-gray-200 text-lg mt-2 mb-10 max-w-2xl">{t(onlinePayments ? 'pricing.onlineSubtitle' : 'pricing.fixedSubtitle')}</p>
 
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 md:gap-5">
             {online.map(({ id, page, servicePage }) => {
               const monthly = servicePage.price.per === 'month';
               return (
                 <article key={id} className={`g_reveal glass-card spotlight opacity-0 translate-y-[60px] flex flex-col p-7 md:p-8 ${monthly ? '!border-forge/50 shadow-[0_0_80px_-25px_rgba(255,106,26,0.5)]' : ''}`}>
-                  <span className="chip self-start !bg-forge/15 !text-forge-light">{monthly ? t('pricing.monthly') : t('checkout.online')}</span>
+                  <span className="chip self-start !bg-forge/15 !text-forge-light">{monthly ? t('pricing.monthly') : t(onlinePayments ? 'checkout.online' : 'pricing.fixed')}</span>
                   <h3 className="text-2xl font-semibold mt-5">{tr(servicePage.checkout.product)}</h3>
                   <p className="text-gray mt-2 leading-relaxed">{tr(servicePage.checkout.description)}</p>
                   <p className="mt-6">
@@ -81,7 +81,11 @@ const Pricing = () => {
                     ))}
                   </ul>
                   <div className="mt-auto pt-8 flex flex-col items-center gap-4">
-                    <BuyButton page={servicePage} showPrice={false} fullWidth className="w-full" />
+                    {onlinePayments ? (
+                      <BuyButton page={servicePage} showPrice={false} fullWidth className="w-full" />
+                    ) : (
+                      <a href="#contacto" className="btn !my-0 w-full">{t('pricing.request')}<ArrowRightIcon /></a>
+                    )}
                     <SmartLink to={`/servicios/${page}`} className="text-link flex items-center text-sm font-semibold">
                       {t('pricing.details')}
                       <ArrowRightIcon className="ml-1" />

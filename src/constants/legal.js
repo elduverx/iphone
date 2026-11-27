@@ -1,5 +1,5 @@
 // Textos legales base (LSSI-CE y RGPD). Revísalos con un asesor antes de publicar.
-import { brand, contact, tracking } from "./index";
+import { brand, contact, onlinePayments, tracking } from "./index";
 
 // Titular del sitio: la LSSI obliga a publicar nombre, NIF/NIE, domicilio y email
 const owner = {
@@ -78,7 +78,7 @@ export const legal = {
         "Datos: los que envías en el formulario de contacto (nombre, email y mensaje) o por WhatsApp. Junto al formulario se envía la página desde la que escribes y, si llegas desde un anuncio o un enlace con etiquetas de campaña, de qué campaña vienes.",
         "Finalidad y base legal: responder a tu solicitud y preparar un presupuesto, como medida precontractual a petición tuya (art. 6.1.b RGPD), y saber qué campañas funcionan, por interés legítimo (art. 6.1.f RGPD). Los datos se conservan mientras dure la relación comercial o hasta que pidas su supresión.",
         `Encargados: la web y el envío del formulario funcionan en un servidor de Hostinger International Ltd. situado en la Unión Europea (Francia), y el mensaje llega a nuestro buzón a través de nuestro proveedor de correo.${tools.length ? ` Si aceptas las cookies de medición, los proveedores de medición (${providers.es}) tratan datos de navegación según la política de cookies.` : ""} No se ceden datos a terceros salvo obligación legal.`,
-        "Pagos: si contratas un servicio online, el pago lo procesa Stripe Payments Europe, Ltd. (Irlanda); nosotros no vemos ni guardamos los datos de tu tarjeta. Recibimos tu nombre, email, dirección de facturación y, si lo indicas, tu NIF, para prestar el servicio y emitir la factura (art. 6.1.b y 6.1.c RGPD). Los datos de facturación se conservan el tiempo que exige la normativa fiscal y mercantil.",
+        ...(onlinePayments ? ["Pagos: si contratas un servicio online, el pago lo procesa Stripe Payments Europe, Ltd. (Irlanda); nosotros no vemos ni guardamos los datos de tu tarjeta. Recibimos tu nombre, email, dirección de facturación y, si lo indicas, tu NIF, para prestar el servicio y emitir la factura (art. 6.1.b y 6.1.c RGPD). Los datos de facturación se conservan el tiempo que exige la normativa fiscal y mercantil."] : []),
         `Derechos: puedes ejercer acceso, rectificación, supresión, oposición, limitación y portabilidad escribiendo a ${email}, y reclamar ante la AEPD (aepd.es).`,
       ],
       en: [
@@ -86,7 +86,7 @@ export const legal = {
         "Data: what you submit through the contact form (name, email and message) or via WhatsApp. The form also sends the page you write from and, if you arrive from an ad or a link with campaign tags, which campaign you came from.",
         "Purpose and legal basis: replying to your request and preparing a quote, as a pre-contractual step at your request (Art. 6.1.b GDPR), and learning which campaigns work, on the basis of legitimate interest (Art. 6.1.f GDPR). Data is kept for the duration of the business relationship or until you ask for its deletion.",
         `Processors: the website and form delivery run on a Hostinger International Ltd. server located in the European Union (France), and the message reaches our inbox through our email provider.${tools.length ? ` If you accept measurement cookies, the measurement providers (${providers.en}) process browsing data as described in the cookie policy.` : ""} Data is not shared with third parties unless legally required.`,
-        "Payments: if you buy a service online, the payment is processed by Stripe Payments Europe, Ltd. (Ireland); we never see or store your card details. We receive your name, email, billing address and, if provided, your tax ID, to deliver the service and issue the invoice (Art. 6.1.b and 6.1.c GDPR). Billing data is kept for as long as tax and commercial law require.",
+        ...(onlinePayments ? ["Payments: if you buy a service online, the payment is processed by Stripe Payments Europe, Ltd. (Ireland); we never see or store your card details. We receive your name, email, billing address and, if provided, your tax ID, to deliver the service and issue the invoice (Art. 6.1.b and 6.1.c GDPR). Billing data is kept for as long as tax and commercial law require."] : []),
         `Rights: you can request access, rectification, erasure, objection, restriction and portability at ${email}, and file a complaint with the Spanish DPA (aepd.es).`,
       ],
     },

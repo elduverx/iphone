@@ -1,7 +1,7 @@
 // Tras el build: genera sitemap.xml y robots.txt con el dominio de src/constants/site.js
 // y copia la página 404 a dist/404.html para el hosting.
 import { existsSync, copyFileSync, writeFileSync } from 'node:fs';
-import { SITE_URL } from '../src/constants/site.js';
+import { ONLINE_PAYMENTS, SITE_URL } from '../src/constants/site.js';
 import { servicePages } from '../src/content/services.js';
 import { casePages } from '../src/content/cases.js';
 import { localizePath } from '../src/i18n/paths.js';
@@ -17,7 +17,7 @@ const routes = [
   { path: '/aviso-legal', priority: '0.2' },
   { path: '/privacidad', priority: '0.2' },
   { path: '/cookies', priority: '0.2' },
-  { path: '/condiciones', priority: '0.2' },
+  ...(ONLINE_PAYMENTS ? [{ path: '/condiciones', priority: '0.2' }] : []),
 ];
 
 // cada página en español y en inglés, con sus alternativas hreflang
