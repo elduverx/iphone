@@ -10,6 +10,7 @@ export default {
     language: 'Language',
   },
   hero: {
+    marquee: 'Apps and games we have built',
     eyebrow: 'Native iOS engineering studio',
     title: 'Native Apple apps,',
     titleAccent: 'built by specialists.',

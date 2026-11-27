@@ -10,6 +10,7 @@ export default {
     language: 'Idioma',
   },
   hero: {
+    marquee: 'Apps y juegos que hemos creado',
     eyebrow: 'Estudio de desarrollo de apps para Apple',
     title: 'Tu app para iPhone,',
     titleAccent: 'de la idea a la App Store.',

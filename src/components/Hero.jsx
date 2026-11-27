@@ -1,9 +1,11 @@
-import { contact, publishedApps, showPrices } from '../constants';
+import { Fragment, useEffect, useRef } from 'react';
+import { contact, portfolio, publishedApps, showPrices } from '../constants';
 import { getServicePage } from '../content/services';
 import { priceText, whatsappUrl } from '../utils';
 import { useLanguage } from '../i18n/LanguageContext';
 import { ArrowRightIcon, ChatIcon, CheckIcon } from './Icons';
 import HeroStage from './HeroStage';
+import SmartLink from './SmartLink';
 
 const appPrice = getServicePage('desarrollo-apps-ios').price;
 // Ejemplo real del hero: la app publicada que hicimos para un cliente
@@ -11,8 +13,41 @@ const clientApp = publishedApps.find((app) => app.client && app.video);
 
 // Mensaje, botones y confianza a la vista desde el primer momento (entrada en CSS, .hero-in, sin esperar a
 // JavaScript). Debajo asoma el iPhone, que se endereza con el scroll, y encima se superpone el proyecto de cliente.
+// titular palabra a palabra: cada una entra desenfocada con un pequeño retraso (CSS, también sin JavaScript)
+// (el espacio va fuera del span: dentro de un inline-block el navegador lo elimina y las palabras se pegan)
+const Words = ({ text, start = 0, step = 70 }) => text.split(' ').map((word, i) => (
+  <Fragment key={`${word}-${i}`}>
+    <span className="hero-word" style={{ animationDelay: `${start + i * step}ms` }}>{word}</span>{' '}
+  </Fragment>
+));
+
 const Hero = () => {
   const { t, tr, lang } = useLanguage();
+  const sectionRef = useRef(null);
+
+  // luz que sigue al cursor (solo con ratón y sin movimiento reducido)
+  useEffect(() => {
+    const section = sectionRef.current;
+    if (!section || !window.matchMedia('(pointer: fine)').matches || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return undefined;
+    let frame;
+    const move = (event) => {
+      cancelAnimationFrame(frame);
+      frame = requestAnimationFrame(() => {
+        const rect = section.getBoundingClientRect();
+        section.style.setProperty('--spot-x', `${event.clientX - rect.left}px`);
+        section.style.setProperty('--spot-y', `${event.clientY - rect.top}px`);
+        section.style.setProperty('--spot-o', '1');
+      });
+    };
+    const leave = () => section.style.setProperty('--spot-o', '0');
+    section.addEventListener('pointermove', move);
+    section.addEventListener('pointerleave', leave);
+    return () => {
+      cancelAnimationFrame(frame);
+      section.removeEventListener('pointermove', move);
+      section.removeEventListener('pointerleave', leave);
+    };
+  }, []);
   const trust = [
     `${publishedApps.length} ${t('hero.published')}`,
     ...(showPrices[lang] ? [priceText(appPrice, lang, t('hero.mvp'), t('price.vat'))] : []),
@@ -41,8 +76,9 @@ const Hero = () => {
   );
 
   return (
-    <section id="top" className="w-full bg-black relative overflow-hidden pt-12 md:pt-16 pb-16 md:pb-24">
+    <section ref={sectionRef} id="top" className="w-full bg-black relative overflow-hidden pt-12 md:pt-16 pb-16 md:pb-24">
       <div className="absolute inset-0 grid-backdrop" aria-hidden="true" />
+      <div className="hero-spotlight" aria-hidden="true" />
       <div className="glow-orb w-[40vw] h-[40vw] bg-forge/30 top-[30%] left-[30%]" aria-hidden="true" />
       <div className="glow-orb w-[30vw] h-[30vw] bg-ember/15 top-[45%] left-[50%] [animation-delay:-7s]" aria-hidden="true" />
 
@@ -51,9 +87,9 @@ const Hero = () => {
           <span className="w-2 h-2 rounded-full bg-forge animate-pulse" />
           {t('hero.eyebrow')}
         </p>
-        <h1 className="hero-in hero-headline [animation-delay:80ms]">
-          {t('hero.title')}{' '}
-          <span className="text-gradient-forge">{t('hero.titleAccent')}</span>
+        <h1 className="hero-headline">
+          <Words text={t('hero.title')} start={60} />
+          <span className="hero-word text-gradient-forge" style={{ animationDelay: `${60 + t('hero.title').split(' ').length * 70 + 60}ms` }}>{t('hero.titleAccent')}</span>
         </h1>
         <p className="hero-in text-gray-200 text-base md:text-xl font-semibold max-w-2xl [animation-delay:160ms]">{t('hero.subtitle')}</p>
 
@@ -81,6 +117,27 @@ const Hero = () => {
             </li>
           ))}
         </ul>
+
+        {/* cinta infinita con los iconos de todos los proyectos */}
+        <SmartLink to="/casos" aria-label={t('hero.marquee')} className="hero-in marquee group relative mt-10 w-full max-w-5xl overflow-hidden [animation-delay:400ms]">
+          <span className="block text-xs font-semibold uppercase tracking-[0.2em] text-gray mb-4 group-hover:text-gray-200 transition-colors">{t('hero.marquee')}</span>
+          <span className="marquee-mask block">
+            <span className="marquee-track flex w-max gap-4">
+              {[...portfolio, ...portfolio].map((item, i) => (
+                <img
+                  key={`${item.id}-${i}`}
+                  src={item.icon}
+                  alt={i < portfolio.length ? item.name : ''}
+                  title={item.name}
+                  width={56}
+                  height={56}
+                  loading="lazy"
+                  className={`w-12 h-12 md:w-14 md:h-14 rounded-[22%] border border-white/10 shadow-[0_10px_30px_-10px_rgba(0,0,0,0.9)] ${i >= portfolio.length ? 'marquee-dup' : ''}`}
+                />
+              ))}
+            </span>
+          </span>
+        </SmartLink>
       </div>
 
       <HeroStage />
