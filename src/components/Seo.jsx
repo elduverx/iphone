@@ -19,13 +19,14 @@ const shareImages = { es: '/og.png', en: '/og-en.png' };
 
 // Meta por página: título, descripción, canonical, hreflang, Open Graph, Twitter y datos estructurados.
 // `path` es siempre la ruta en español; la versión en inglés se calcula con localizePath.
-const Seo = ({ title, description, path = '/', jsonLd = [], noindex = false }) => {
+// image: imagen propia para compartir (p. ej. la portada de un caso, 960×540); sin ella, la general de la web
+const Seo = ({ title, description, path = '/', jsonLd = [], noindex = false, image }) => {
   const { lang } = useLanguage();
   const alternates = { es: `${brand.url}${path}`, en: `${brand.url}${localizePath(path, 'en')}` };
   const url = alternates[lang];
   const fullTitle = title.includes(brand.name) ? title : `${title} · ${brand.name}`;
   const text = clip(description);
-  const imageUrl = `${brand.url}${shareImages[lang]}`;
+  const imageUrl = `${brand.url}${image ?? shareImages[lang]}`;
 
   return (
     <Head>
@@ -44,8 +45,8 @@ const Seo = ({ title, description, path = '/', jsonLd = [], noindex = false }) =
       <meta property="og:description" content={text} />
       <meta property="og:url" content={url} />
       <meta property="og:image" content={imageUrl} />
-      <meta property="og:image:width" content="1200" />
-      <meta property="og:image:height" content="630" />
+      <meta property="og:image:width" content={image ? '960' : '1200'} />
+      <meta property="og:image:height" content={image ? '540' : '630'} />
       <meta property="og:image:alt" content={fullTitle} />
       <meta property="og:locale" content={lang === 'es' ? 'es_ES' : 'en_US'} />
       <meta property="og:locale:alternate" content={lang === 'es' ? 'en_US' : 'es_ES'} />

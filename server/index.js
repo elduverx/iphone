@@ -48,7 +48,8 @@ const HASHED = /^\/assets\/[^/]+-[A-Za-z0-9_-]{8}\.(js|css)$/;
 const cacheControl = (pathname, type) => {
   if (HASHED.test(pathname)) return 'public, max-age=31536000, immutable';
   if (type.startsWith('text/html') || type.startsWith('application/json')) return 'no-cache';
-  return 'public, max-age=3600';
+  // vídeos, imágenes y modelos: un día en caché y revalidación en segundo plano durante una semana
+  return 'public, max-age=86400, stale-while-revalidate=604800';
 };
 
 // ---------- API ----------

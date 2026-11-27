@@ -55,7 +55,7 @@ const CasePage = () => {
 
   return (
     <>
-      <Seo title={copy.metaTitle} description={`${copy.summary} ${copy.solution}`} path={path} jsonLd={[workLd, breadcrumbLd(crumbs, lang)]} />
+      <Seo title={copy.metaTitle} description={`${copy.summary} ${copy.solution}`} path={path} image={page.cover} jsonLd={[workLd, breadcrumbLd(crumbs, lang)]} />
 
       <PageHeader
         crumbs={crumbs}
