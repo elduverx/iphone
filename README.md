@@ -47,10 +47,10 @@ El idioma lo marca la URL: español en la raíz (mercado España) e inglés en `
 - El dominio se cambia en un solo sitio: `src/constants/site.js`. De ahí salen el canonical, el Open Graph y el sitemap.
 - **VPS** (`root@187.127.232.55`, carpeta `/opt/swiftcraft`), igual que el resto de webs del servidor:
   - `server/index.js` sirve `dist/` con URLs limpias y sin barra final (`/servicios/x` → `servicios/x/index.html`; `/casos/` → 308 a `/casos`) y publica `api/contact`, `api/checkout` y `api/stripe-webhook`.
-  - Docker (`Dockerfile` + `docker-compose.yml`) lo deja solo en `172.17.0.1:3060`; el Caddy compartido del servidor (`/opt/tipson/Caddyfile`, contenedor `tipson-caddy-1`) pone el dominio y el HTTPS.
+  - Docker (`Dockerfile` + `docker-compose.yml`) lo deja solo en `172.17.0.1:3070`; el Caddy compartido del servidor (`/opt/tipson/Caddyfile`, contenedor `tipson-caddy-1`) pone el dominio y el HTTPS.
   - Desde tu Mac: `make release` (sube el código y reconstruye). La primera vez, en el servidor: `make env`, rellenar el `.env` y `make deploy`; luego añadir el bloque de `make caddy-config` al Caddyfile, `docker exec tipson-caddy-1 caddy validate --config /etc/caddy/Caddyfile` y, si valida, `caddy reload`.
   - Los `VITE_*` se meten en el HTML al compilar: si cambias alguno en el `.env`, `make deploy`. Si cambias `SMTP_*` o `STRIPE_*`, basta con `make restart`.
-- Probar el build de producción en local: `npm run build && npm start` (http://localhost:3000, lee el `.env` si existe) o `docker compose up --build` (http://localhost:3060).
+- Probar el build de producción en local: `npm run build && npm start` (http://localhost:3000, lee el `.env` si existe) o `docker compose up --build` (http://localhost:3070).
 - Tras publicar, da de alta el dominio en Google Search Console (por DNS o con `VITE_GOOGLE_SITE_VERIFICATION`) y envía `/sitemap.xml`.
 
 ## Dónde se edita cada cosa

@@ -8,7 +8,7 @@ SERVER ?= root@187.127.232.55
 SERVER_DIR ?= /opt/swiftcraft
 DOMAIN ?= ioscraft.app
 APP_BIND ?= 172.17.0.1
-APP_PORT ?= 3060
+APP_PORT ?= 3070
 
 .PHONY: help upload release env deploy build start stop restart status logs caddy-config clean
 

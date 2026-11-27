@@ -29,5 +29,5 @@ services:
     # Nunca público: 172.17.0.1 (la IP de Docker en el servidor) porque Caddy corre en su propio contenedor
     # (/opt/tipson); 127.0.0.1 en local o si Caddy corre en el propio servidor.
     ports:
-      - "${APP_BIND:-127.0.0.1}:${APP_PORT:-3060}:3000"
+      - "${APP_BIND:-127.0.0.1}:${APP_PORT:-3070}:3000"
     mem_limit: ${APP_MEM_LIMIT:-256m}
