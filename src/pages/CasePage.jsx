@@ -153,8 +153,8 @@ const CasePage = () => {
                 src={shot}
                 alt={`${page.name} · ${i + 1}`}
                 loading="lazy"
-                width={540}
-                className="snap-start shrink-0 w-[62vw] sm:w-[260px] md:w-[280px] rounded-[1.8rem] border border-white/10"
+                width={page.shotsWide ? 960 : 540}
+                className={`snap-start shrink-0 rounded-[1.8rem] border border-white/10 ${page.shotsWide ? 'w-[85vw] sm:w-[520px] md:w-[640px]' : 'w-[62vw] sm:w-[260px] md:w-[280px]'}`}
               />
             ))}
           </div>

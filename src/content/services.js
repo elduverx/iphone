@@ -38,7 +38,7 @@ export const servicePages = [
     icon: "iphone",
     need: "new-app",
     demo: "iphone",
-    proof: { apps: ["duvifit", "tipson", "duvy", "hazte-viral"], cases: ["tipson-audit", "duvifit"] },
+    proof: { apps: ["duvifit", "tipson", "duvy", "hazte-viral"], cases: ["comforta", "tipson-audit", "duvifit", "abogadoapp"] },
     related: ["desarrollo-apple-watch", "desarrollo-vision-pro", "mantenimiento-apps-ios"],
     es: {
       metaTitle: "Desarrollo de apps iOS a medida en España",
@@ -196,7 +196,7 @@ export const servicePages = [
     icon: "business",
     need: "new-app",
     demo: null,
-    proof: { apps: [], cases: [] },
+    proof: { apps: [], cases: ["comforta", "abogadoapp"] },
     related: ["apps-saas-suscripcion", "desarrollo-apps-ios", "mantenimiento-apps-ios"],
     es: {
       metaTitle: "Digitalización de empresas: apps a medida",
@@ -442,7 +442,7 @@ export const servicePages = [
     icon: "watch",
     need: "new-app",
     demo: "watch",
-    proof: { apps: ["duvifit"], cases: ["duvifit", "horda-neon"] },
+    proof: { apps: ["duvifit"], cases: ["setpoint", "chispa", "duvifit", "horda-neon"] },
     related: ["desarrollo-apps-ios", "desarrollo-vision-pro", "mantenimiento-apps-ios"],
     es: {
       metaTitle: "Desarrollo de apps para Apple Watch",
@@ -522,7 +522,7 @@ export const servicePages = [
     icon: "vision",
     need: "new-app",
     demo: "vision",
-    proof: { apps: ["duvitricky"], cases: [] },
+    proof: { apps: ["duvitricky"], cases: ["nova-rift"] },
     related: ["desarrollo-apps-ios", "desarrollo-apple-watch", "marca-blanca-agencias"],
     es: {
       metaTitle: "Desarrollo de apps para Apple Vision Pro",

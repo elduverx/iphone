@@ -57,6 +57,7 @@ export const apps = [
   },
   {
     id: "nova-rift",
+    caseSlug: "nova-rift",
     name: "NOVA RIFT",
     tagline: { es: ["NOVA RIFT.", "Combate espacial en 3D", "dentro de tu salón."], en: ["NOVA RIFT.", "3D space combat", "right in your living room."] },
     platforms: ["Apple Vision Pro"],
@@ -78,6 +79,7 @@ export const apps = [
   },
   {
     id: "chispa",
+    caseSlug: "chispa",
     name: "Chispa",
     tagline: { es: ["Chispa.", "Tu mascota virtual", "en el iPhone y en la muñeca."], en: ["Chispa.", "A virtual pet", "on iPhone and on your wrist."] },
     platforms: ["iPhone", "iPad", "Apple Watch"],
@@ -99,6 +101,7 @@ export const apps = [
   },
   {
     id: "comforta",
+    caseSlug: "comforta",
     name: "Comforta",
     tagline: { es: ["Comforta.", "Traslados privados en Valencia", "reservados en un toque."], en: ["Comforta.", "Private transfers in Valencia", "booked in one tap."] },
     platforms: ["iPhone", "iPad"],
@@ -109,6 +112,7 @@ export const apps = [
   },
   {
     id: "setpoint",
+    caseSlug: "setpoint",
     name: "SetPoint",
     tagline: { es: ["SetPoint.", "El marcador de pádel y tenis", "en tu muñeca."], en: ["SetPoint.", "Padel and tennis scores", "on your wrist."] },
     platforms: ["Apple Watch", "iPhone"],
@@ -130,6 +134,7 @@ export const apps = [
   },
   {
     id: "abogadoapp",
+    caseSlug: "abogadoapp",
     name: "AbogadoApp",
     tagline: { es: ["AbogadoApp.", "El despacho de abogados", "en el bolsillo del cliente."], en: ["AbogadoApp.", "The law firm", "in every client's pocket."] },
     platforms: ["iPhone"],
@@ -262,7 +267,7 @@ const store = (id) => publishedApps.find((app) => app.id === id);
 
 export const portfolio = [
   {
-    id: "nova-rift", name: "NOVA RIFT", categories: ["vision", "games"], platforms: ["Apple Vision Pro"],
+    id: "nova-rift", caseSlug: "nova-rift", name: "NOVA RIFT", categories: ["vision", "games"], platforms: ["Apple Vision Pro"],
     image: "/assets/apps/nova-rift/poster.jpg", icon: "/assets/apps/nova-rift/icon.png",
     summary: { es: "Shooter espacial para Apple Vision Pro: abre un portal de 40 m en tu salón y pilota 8 naves en 3D.", en: "Space shooter for Apple Vision Pro: open a 40 m portal in your room and pilot 8 starships in 3D." },
   },
@@ -277,12 +282,12 @@ export const portfolio = [
     summary: { es: "Roguelite de hordas en SpriteKit: un solo proyecto para iPhone, iPad, Mac, Apple TV y Apple Watch.", en: "A SpriteKit horde roguelite: one project for iPhone, iPad, Mac, Apple TV and Apple Watch." },
   },
   {
-    id: "chispa", name: "Chispa", categories: ["games", "watch", "iphone"], platforms: ["iPhone", "iPad", "Apple Watch"],
+    id: "chispa", caseSlug: "chispa", name: "Chispa", categories: ["games", "watch", "iphone"], platforms: ["iPhone", "iPad", "Apple Watch"],
     image: "/assets/apps/chispa/poster.jpg", icon: "/assets/apps/chispa/icon.png",
     summary: { es: "Mascota virtual para iPhone y Apple Watch: 8 mascotas, 5 habitaciones y minijuegos en la muñeca.", en: "A virtual pet for iPhone and Apple Watch: 8 pets, 5 rooms and mini-games on your wrist." },
   },
   {
-    id: "setpoint", name: "SetPoint", categories: ["watch", "iphone"], platforms: ["Apple Watch", "iPhone"],
+    id: "setpoint", caseSlug: "setpoint", name: "SetPoint", categories: ["watch", "iphone"], platforms: ["Apple Watch", "iPhone"],
     image: "/assets/apps/setpoint/poster.jpg", icon: "/assets/apps/setpoint/icon.png",
     summary: { es: "Marcador de pádel y tenis en la muñeca, con el entreno en Salud y analítica en el iPhone.", en: "Padel and tennis scores on your wrist, with workouts in Health and analytics on iPhone." },
   },
@@ -292,12 +297,12 @@ export const portfolio = [
     summary: { es: "Rutinas y progreso en el gimnasio, con un agente de IA y app para Apple Watch.", en: "Gym routines and progress, with an AI agent and an Apple Watch app." },
   },
   {
-    id: "comforta", name: "Comforta", categories: ["iphone"], platforms: ["iPhone", "iPad"], client: true,
+    id: "comforta", caseSlug: "comforta", name: "Comforta", categories: ["iphone"], platforms: ["iPhone", "iPad"], client: true,
     image: "/assets/apps/comforta/poster.jpg", icon: "/assets/apps/comforta/icon.png",
     summary: { es: "Traslados privados en Valencia: reserva con precio cerrado, chófer en directo en el mapa y pago con Apple Pay.", en: "Private transfers in Valencia: fixed-price booking, live driver tracking and Apple Pay." },
   },
   {
-    id: "abogadoapp", name: "AbogadoApp", categories: ["iphone"], platforms: ["iPhone"], client: true,
+    id: "abogadoapp", caseSlug: "abogadoapp", name: "AbogadoApp", categories: ["iphone"], platforms: ["iPhone"], client: true,
     image: "/assets/apps/abogadoapp/poster.jpg", icon: "/assets/apps/abogadoapp/icon.png",
     summary: { es: "Apps de marca blanca para despachos de abogados: citas, expedientes, documentos y pagos.", en: "White-label apps for law firms: appointments, case files, documents and payments." },
   },
