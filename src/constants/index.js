@@ -153,6 +153,20 @@ export const apps = [
 export const APP_STORE_DEVELOPER_URL = "https://apps.apple.com/es/developer/duverney-muriel/id1861505676";
 
 // Apps publicadas en la App Store (datos de la ficha oficial). `client`: hecha para un cliente
+// iPhone 3D de la portada (AppsInHand): capturas reales en public/assets/3d/screens
+export const phoneApps = [
+  { id: "comforta", name: "Comforta", screen: "/assets/3d/screens/comforta.jpg", caption: { es: "Traslados privados en Valencia", en: "Private transfers in Valencia" } },
+  { id: "setpoint", name: "SetPoint", screen: "/assets/3d/screens/setpoint.jpg", caption: { es: "Marcador de pádel y tenis, con Apple Watch", en: "Padel and tennis scores, with Apple Watch" } },
+  { id: "abogadoapp", name: "AbogadoApp", screen: "/assets/3d/screens/abogadoapp.jpg", caption: { es: "El despacho de abogados en el bolsillo", en: "The law firm in your pocket" } },
+];
+
+export const phoneColors = [
+  { id: "natural", hex: "#8F8A81", label: { es: "Titanio natural", en: "Natural titanium" } },
+  { id: "blue", hex: "#53596E", label: { es: "Titanio azul", en: "Blue titanium" } },
+  { id: "white", hex: "#C9C8C2", label: { es: "Titanio blanco", en: "White titanium" } },
+  { id: "black", hex: "#3A3B3D", label: { es: "Titanio negro", en: "Black titanium" } },
+];
+
 export const publishedApps = [
   {
     id: "tipson",

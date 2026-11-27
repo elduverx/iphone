@@ -40,6 +40,15 @@ export default {
     from: 'Desde',
     vat: '+ IVA',
   },
+  inHand: {
+    title: 'Tus apps, en tu mano.',
+    subtitle: 'Gira el iPhone y mira por dentro apps reales que hemos diseñado y programado.',
+    appLabel: 'App en pantalla',
+    colorLabel: 'Acabado',
+    drag: 'Arrastra para girarlo',
+    canvasLabel: 'iPhone en 3D con la app',
+    credit: 'Modelo 3D de',
+  },
   highlights: {
     title: 'Apps que hemos creado.',
     contact: 'Quiero una así',

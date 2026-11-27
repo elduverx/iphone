@@ -24,10 +24,15 @@ const WIN = [2, 4, 6];
 
 export const VisionTicTacToe = () => {
   const { lang } = useLanguage();
-  const [step, setStep] = useState(() => (reducedMotion() ? MOVES.length : 0));
+  // empieza en 0 también en el navegador para que coincida con el HTML pre-renderizado (si no, React da error de
+  // hidratación); con movimiento reducido salta a la partida ganada en el primer efecto
+  const [step, setStep] = useState(0);
 
   useEffect(() => {
-    if (reducedMotion()) return;
+    if (reducedMotion()) {
+      setStep(MOVES.length);
+      return undefined;
+    }
     // una jugada cada 0,8 s y, al ganar, una pausa antes de empezar de nuevo
     const timer = setTimeout(() => setStep((prev) => (prev > MOVES.length + 2 ? 0 : prev + 1)), step === 0 ? 600 : 800);
     return () => clearTimeout(timer);

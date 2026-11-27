@@ -1,5 +1,6 @@
 import Hero from '../components/Hero';
 import Highlights from '../components/Highlights';
+import AppsInHand from '../components/AppsInHand';
 import Services from '../components/Services';
 import AppStoreApps from '../components/AppStoreApps';
 import HowItWorks from '../components/HowItWorks';
@@ -62,6 +63,7 @@ const Home = () => {
       />
       <Hero />
       <Highlights />
+      <AppsInHand />
       <Services />
       <AppStoreApps />
       <HowItWorks />
