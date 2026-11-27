@@ -161,6 +161,7 @@ export const casePages = [
     ],
     shots: [1, 2, 3, 4, 5].map((n) => `/assets/apps/nova-rift/shots/${n}.jpg`),
     shotsWide: true,
+    ship3d: true,
     services: ["desarrollo-vision-pro"],
     es: {
       metaTitle: "NOVA RIFT: juego de combate espacial para Apple Vision Pro",

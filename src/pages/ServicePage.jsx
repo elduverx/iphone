@@ -16,6 +16,7 @@ import PriceTag from '../components/PriceTag';
 import BuyButton from '../components/BuyButton';
 import { ArrowRightIcon, CheckIcon, PlatformIcon } from '../components/Icons';
 import { DeviceStage } from '../components/devices/DeviceDemo';
+import NovaShip3D from '../components/NovaShip3D';
 import NotFound from './NotFound';
 
 const SectionTitle = ({ children }) => (
@@ -111,6 +112,8 @@ const ServicePage = () => {
           ))}
         </p>
       </PageHeader>
+
+      {page.ship3d && <NovaShip3D showCaseLink />}
 
       {/* problemas */}
       <section className="common-padding !pt-10">

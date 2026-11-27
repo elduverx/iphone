@@ -39,6 +39,15 @@ export default {
     from: 'From',
     vat: '', // en USA/UK no se repercute IVA
   },
+  ship3d: {
+    eyebrow: 'NOVA RIFT · Apple Vision Pro',
+    title: 'A starship from our game, in your browser.',
+    subtitle: 'The SOLARION V is generated in code by the same mesh engine NOVA RIFT uses on Apple Vision Pro. Drag it to see it from every angle.',
+    stats: '19,424 triangles · 16 parts · meshes generated in Swift',
+    drag: 'Drag to rotate',
+    case: 'See the NOVA RIFT case study',
+    canvasLabel: 'SOLARION V starship from NOVA RIFT in 3D',
+  },
   portfolio: {
     filter: 'Filter projects by platform',
     results: 'projects',

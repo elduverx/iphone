@@ -11,6 +11,7 @@ import PageHeader from '../components/PageHeader';
 import SmartLink from '../components/SmartLink';
 import { ArrowRightIcon } from '../components/Icons';
 import { DeviceStage } from '../components/devices/DeviceDemo';
+import NovaShip3D from '../components/NovaShip3D';
 import NotFound from './NotFound';
 
 const Block = ({ title, children }) => (
@@ -94,6 +95,8 @@ const CasePage = () => {
           ))}
         </div>
       </section>
+
+      {page.ship3d && <NovaShip3D />}
 
       {/* reto, solución y arquitectura */}
       <section className="common-padding">

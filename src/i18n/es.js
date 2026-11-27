@@ -40,6 +40,15 @@ export default {
     from: 'Desde',
     vat: '+ IVA',
   },
+  ship3d: {
+    eyebrow: 'NOVA RIFT · Apple Vision Pro',
+    title: 'Una nave de nuestro juego, en tu navegador.',
+    subtitle: 'La SOLARION V se genera por código con el mismo motor de mallas que usa NOVA RIFT en Apple Vision Pro. Arrástrala para verla desde todos los ángulos.',
+    stats: '19.424 triángulos · 16 piezas · mallas generadas en Swift',
+    drag: 'Arrastra para girarla',
+    case: 'Ver el caso de NOVA RIFT',
+    canvasLabel: 'Nave SOLARION V de NOVA RIFT en 3D',
+  },
   portfolio: {
     filter: 'Filtrar proyectos por plataforma',
     results: 'proyectos',

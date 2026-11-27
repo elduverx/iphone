@@ -522,6 +522,7 @@ export const servicePages = [
     icon: "vision",
     need: "new-app",
     demo: "vision",
+    ship3d: true,
     proof: { apps: ["duvitricky"], cases: ["nova-rift"] },
     related: ["desarrollo-apps-ios", "desarrollo-apple-watch", "marca-blanca-agencias"],
     es: {
