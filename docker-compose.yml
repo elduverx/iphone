@@ -1,0 +1,33 @@
+# Swiftcraft (ioscraft.app) en el VPS. Todo va con el nombre "swiftcraft" (proyecto, contenedor e imagen) para
+# convivir con el resto de servicios del servidor sin tocarlos. Se maneja con el Makefile: make release, make logs…
+name: swiftcraft
+
+services:
+  app:
+    build:
+      context: .
+      # Vite los necesita al compilar; Compose los lee del .env de esta carpeta
+      args:
+        VITE_GA_ID: ${VITE_GA_ID:-}
+        VITE_GOOGLE_ADS_ID: ${VITE_GOOGLE_ADS_ID:-}
+        VITE_GOOGLE_ADS_LEAD_LABEL: ${VITE_GOOGLE_ADS_LEAD_LABEL:-}
+        VITE_GOOGLE_ADS_CONTACT_LABEL: ${VITE_GOOGLE_ADS_CONTACT_LABEL:-}
+        VITE_GOOGLE_ADS_PURCHASE_LABEL: ${VITE_GOOGLE_ADS_PURCHASE_LABEL:-}
+        VITE_META_PIXEL_ID: ${VITE_META_PIXEL_ID:-}
+        VITE_OPENAI_PIXEL_ID: ${VITE_OPENAI_PIXEL_ID:-}
+        VITE_GOOGLE_SITE_VERIFICATION: ${VITE_GOOGLE_SITE_VERIFICATION:-}
+    image: swiftcraft-app:latest
+    container_name: swiftcraft-app
+    restart: unless-stopped
+    init: true
+    # SMTP_* y STRIPE_* (solo servidor). Sin .env arranca igual (útil en local), pero sin formulario ni pagos.
+    env_file:
+      - path: .env
+        required: false
+    environment:
+      NODE_ENV: production
+    # Nunca público: 172.17.0.1 (la IP de Docker en el servidor) porque Caddy corre en su propio contenedor
+    # (/opt/tipson); 127.0.0.1 en local o si Caddy corre en el propio servidor.
+    ports:
+      - "${APP_BIND:-127.0.0.1}:${APP_PORT:-3060}:3000"
+    mem_limit: ${APP_MEM_LIMIT:-256m}

@@ -3,7 +3,7 @@ import { useLanguage } from '../i18n/LanguageContext';
 import Seo from '../components/Seo';
 import PageHeader from '../components/PageHeader';
 
-const paths = { legal: '/aviso-legal', privacy: '/privacidad', cookies: '/cookies' };
+const paths = { legal: '/aviso-legal', privacy: '/privacidad', cookies: '/cookies', terms: '/condiciones' };
 
 const LegalPage = ({ page }) => {
   const { t, tr } = useLanguage();

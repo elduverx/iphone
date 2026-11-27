@@ -29,16 +29,20 @@ const Services = () => {
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 md:gap-5">
           {services.map((service, i) => {
             const isFeatured = service.featured;
+            const servicePage = getServicePage(service.page);
             return (
               <SmartLink
                 key={service.id}
                 to={`/servicios/${service.page}`}
                 className={`platform-card spotlight group g_service overflow-hidden ${isFeatured ? 'md:col-span-2 bg-gradient-to-br from-[#1f0f06] via-neutral-950 to-neutral-950' : ''}`}
               >
-                <p className="text-forge text-sm font-semibold mb-3 md:mb-4">{String(i + 1).padStart(2, '0')}</p>
+                <div className="flex items-center justify-between gap-3 mb-3 md:mb-4">
+                  <span className="text-forge text-sm font-semibold">{String(i + 1).padStart(2, '0')}</span>
+                  {servicePage.checkout && <span className="chip !bg-forge/15 !text-forge-light">{t('checkout.online')}</span>}
+                </div>
                 <h3 className={`font-semibold mb-3 ${isFeatured ? 'text-3xl md:text-4xl max-w-lg' : 'text-2xl'}`}>{tr(service.title)}</h3>
                 <p className={`text-gray leading-relaxed mb-5 md:mb-6 ${isFeatured ? 'md:text-lg max-w-xl' : ''}`}>{tr(service.description)}</p>
-                <PriceTag price={getServicePage(service.page).price} className={`mt-auto mb-4 text-gray-200 ${isFeatured ? 'text-lg' : ''}`} />
+                <PriceTag price={servicePage.price} className={`mt-auto mb-4 text-gray-200 ${isFeatured ? 'text-lg' : ''}`} />
                 <span className="text-link flex items-center text-sm font-semibold">
                   {t('pages.viewService')}
                   <ArrowRightIcon className="ml-1 transition-transform group-hover:translate-x-1" />
@@ -58,6 +62,11 @@ const Services = () => {
             </a>
           </div>
         </div>
+
+        <SmartLink to="/precios" className="group text-link inline-flex items-center gap-1 mt-8 text-lg font-semibold">
+          {t('pricing.seeAll')}
+          <ArrowRightIcon className="transition-transform group-hover:translate-x-1" />
+        </SmartLink>
 
         <p className="text-gray text-sm font-semibold mt-14 mb-4">{t('services.more')}</p>
         <ul className="flex flex-wrap gap-2">

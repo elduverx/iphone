@@ -4,10 +4,13 @@ import { servicePages } from '../content/services.js';
 // el inglés cuelga de /en, con secciones traducidas y un slug propio para cada servicio (enSlug).
 const sections = {
   servicios: 'services',
+  precios: 'pricing',
   casos: 'case-studies',
   'aviso-legal': 'legal-notice',
   privacidad: 'privacy',
   cookies: 'cookies',
+  condiciones: 'terms',
+  'pago-completado': 'payment-complete',
 };
 const spanishSections = Object.fromEntries(Object.entries(sections).map(([es, en]) => [en, es]));
 

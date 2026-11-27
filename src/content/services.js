@@ -2,7 +2,9 @@
 // demo: dispositivo del escaparate que se enseña (ver components/devices/DeviceDemo.jsx)
 // proof: apps publicadas (ids de publishedApps) y casos (slugs de content/cases.js) que lo demuestran
 // need: opción que llega marcada en el formulario de contacto
-// price: precio de partida sin IVA; sale en las tarjetas, en la cabecera, en las FAQ y en los datos estructurados (solo en español)
+// price: precio de partida sin IVA (euros en español, dólares en inglés); sale en las tarjetas, la cabecera, las FAQ y los datos estructurados
+// checkout: solo en los servicios de precio cerrado; se pueden pagar online con Stripe (api/checkout.js) al precio de `price`.
+//   product/description son el nombre y la descripción que ve el cliente en el pago y en la factura. Con price.per "month", suscripción.
 // enSlug: slug de la versión en inglés (/en/services/<enSlug>)
 
 import { formatPrice } from "../utils/index.js";
@@ -269,6 +271,10 @@ export const servicePages = [
     slug: "rechazo-app-store",
     enSlug: "app-store-rejection",
     price: PRICES.rejection,
+    checkout: {
+      product: { es: "Corrección de rechazo de App Store", en: "App Store rejection fix" },
+      description: { es: "Diagnóstico del rechazo, correcciones y reenvío a App Review.", en: "Rejection diagnosis, fixes and resubmission to App Review." },
+    },
     icon: "iphone",
     need: "fix-app",
     demo: null,
@@ -349,6 +355,10 @@ export const servicePages = [
     slug: "rescate-apps-ios",
     enSlug: "ios-app-rescue",
     price: PRICES.audit,
+    checkout: {
+      product: { es: "Auditoría de código iOS", en: "iOS code audit" },
+      description: { es: "Revisión del proyecto con informe priorizado y plan de arreglos.", en: "Project review with a prioritized report and fix plan." },
+    },
     icon: "iphone",
     need: "fix-app",
     demo: "iphone",
@@ -593,6 +603,10 @@ export const servicePages = [
     slug: "mantenimiento-apps-ios",
     enSlug: "ios-app-maintenance",
     price: PRICES.maintenance,
+    checkout: {
+      product: { es: "Mantenimiento mensual de app iOS", en: "Monthly iOS app maintenance" },
+      description: { es: "Compatibilidad con cada iOS, crashes vigilados, dependencias al día y publicaciones.", en: "Every iOS release, crash monitoring, up-to-date dependencies and releases." },
+    },
     icon: "iphone",
     need: "fix-app",
     demo: null,
@@ -673,6 +687,10 @@ export const servicePages = [
     slug: "testing-qa-apps-ios",
     enSlug: "ios-app-qa-testing",
     price: PRICES.qa,
+    checkout: {
+      product: { es: "Pasada completa de QA", en: "Full QA pass" },
+      description: { es: "Pruebas en iPhone y iPad reales e informe de bugs priorizado.", en: "Testing on real iPhones and iPads with a prioritized bug report." },
+    },
     icon: "qa",
     need: "fix-app",
     demo: null,
@@ -751,6 +769,10 @@ export const servicePages = [
     slug: "accesibilidad-apps-ios",
     enSlug: "ios-app-accessibility",
     price: PRICES.accessibility,
+    checkout: {
+      product: { es: "Auditoría de accesibilidad (EN 301 549)", en: "Accessibility audit (EN 301 549)" },
+      description: { es: "Revisión con VoiceOver, Dynamic Type y contraste, con informe priorizado.", en: "Review with VoiceOver, Dynamic Type and contrast, with a prioritized report." },
+    },
     icon: "a11y",
     need: "fix-app",
     demo: null,

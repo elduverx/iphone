@@ -24,12 +24,16 @@ export const tracking = {
   adsId: import.meta.env.VITE_GOOGLE_ADS_ID, // AW-XXXXXXX
   adsLeadLabel: import.meta.env.VITE_GOOGLE_ADS_LEAD_LABEL, // etiqueta de la conversión "formulario enviado"
   adsContactLabel: import.meta.env.VITE_GOOGLE_ADS_CONTACT_LABEL, // opcional: clic en WhatsApp, email o teléfono
+  adsPurchaseLabel: import.meta.env.VITE_GOOGLE_ADS_PURCHASE_LABEL, // venta online con Stripe (con valor)
   metaPixelId: import.meta.env.VITE_META_PIXEL_ID,
+  // anuncios de ChatGPT (OpenAI Ads Manager › Conversions). El ID es público; la variable permite cambiarlo
+  openaiPixelId: import.meta.env.VITE_OPENAI_PIXEL_ID || "UH6HeShe3Fo8NGc4rE1i4F",
 };
 
 // Navegación: `to` con "/#" va a una sección de la home; el resto son páginas
 export const navLists = [
   { id: "servicios", to: "/servicios", label: { es: "Servicios", en: "Services" } },
+  { id: "precios", to: "/precios", label: { es: "Precios", en: "Pricing" } },
   { id: "apps", to: "/#apps", label: { es: "Apps", en: "Apps" } },
   { id: "casos", to: "/casos", label: { es: "Casos", en: "Case studies" } },
   { id: "proceso", to: "/#proceso", label: { es: "Proceso", en: "Process" } },
@@ -409,6 +413,52 @@ export const faqs = [
   },
 ];
 
+// Preguntas de la página de precios (coherentes con las condiciones de contratación de constants/legal.js)
+export const pricingFaqs = [
+  {
+    q: { es: "¿Los precios incluyen IVA?", en: "Do prices include tax?" },
+    a: {
+      es: "No, se muestran sin IVA. Al pagar, Stripe calcula el impuesto según tu país; si eres empresa de otro país de la UE con NIF-IVA válido, se aplica la inversión del sujeto pasivo.",
+      en: "No, prices are shown before tax. Any applicable tax is calculated at checkout based on your country.",
+    },
+  },
+  {
+    q: { es: "¿Cómo se paga?", en: "How do I pay?" },
+    a: {
+      es: "Los servicios de precio cerrado, online con tarjeta, Apple Pay o Google Pay a través de Stripe. Los proyectos a medida, por fases, según el presupuesto cerrado que te enviamos tras la llamada.",
+      en: "Fixed-price services, online by card, Apple Pay or Google Pay through Stripe. Custom projects, in phases, following the fixed quote we send you after the call.",
+    },
+  },
+  {
+    q: { es: "¿Y si mi caso necesita más de lo contratado?", en: "What if my case needs more than I bought?" },
+    a: {
+      es: "Te lo decimos antes de empezar, con un presupuesto. Si no lo aceptas, te devolvemos el importe íntegro.",
+      en: "We tell you before we start, with a quote. If you don't accept it, we refund the full amount.",
+    },
+  },
+  {
+    q: { es: "¿Puedo cancelar el mantenimiento?", en: "Can I cancel maintenance?" },
+    a: {
+      es: "Sí, cuando quieras, escribiéndonos. Deja de cobrarse a partir del siguiente mes.",
+      en: "Yes, whenever you want, by writing to us. You won't be charged from the next month on.",
+    },
+  },
+  {
+    q: { es: "¿Recibo factura?", en: "Do I get an invoice?" },
+    a: {
+      es: "Sí. Al pagar recibes por email el justificante y la factura, con tu NIF si lo indicas.",
+      en: "Yes. After paying you receive the receipt and invoice by email, with your tax ID if you provide it.",
+    },
+  },
+  {
+    q: { es: "¿Por qué los proyectos son \"desde\"?", en: "Why are projects priced \"from\"?" },
+    a: {
+      es: "Es el precio de partida para el alcance descrito en cada servicio. Tras una llamada gratuita recibes un presupuesto cerrado por fases, sin sorpresas.",
+      en: "It's the starting price for the scope described on each service. After a free call you get a fixed, phased quote with no surprises.",
+    },
+  },
+];
+
 export const needs = [
   { value: "new-app", label: { es: "Una app nueva", en: "A new app" } },
   { value: "fix-app", label: { es: "Mejorar o arreglar mi app", en: "Improve or fix my app" } },
@@ -419,6 +469,7 @@ export const footerLinks = [
   { id: "legal", to: "/aviso-legal", label: { es: "Aviso legal", en: "Legal notice" } },
   { id: "privacy", to: "/privacidad", label: { es: "Privacidad", en: "Privacy" } },
   { id: "cookies", to: "/cookies", label: { es: "Cookies", en: "Cookies" } },
+  { id: "terms", to: "/condiciones", label: { es: "Condiciones de contratación", en: "Terms of sale" } },
 ];
 
 // Testimonios de clientes (con su permiso). Vacío = la sección no se muestra.

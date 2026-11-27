@@ -1,4 +1,5 @@
-import { useParams } from 'react-router-dom';
+import { useEffect, useState } from 'react';
+import { useLocation, useParams } from 'react-router-dom';
 import { useGSAP } from '@gsap/react';
 import { getServicePage, servicePages } from '../content/services';
 import { getCasePage } from '../content/cases';
@@ -12,6 +13,7 @@ import PageHeader from '../components/PageHeader';
 import Faq from '../components/Faq';
 import SmartLink from '../components/SmartLink';
 import PriceTag from '../components/PriceTag';
+import BuyButton from '../components/BuyButton';
 import { ArrowRightIcon, CheckIcon, PlatformIcon } from '../components/Icons';
 import { DeviceStage } from '../components/devices/DeviceDemo';
 import NotFound from './NotFound';
@@ -22,8 +24,15 @@ const SectionTitle = ({ children }) => (
 
 const ServicePage = () => {
   const { slug } = useParams();
+  const { search } = useLocation();
   const { t, tr, lang } = useLanguage();
   const page = getServicePage(slug);
+  // vuelta desde Stripe sin pagar (?checkout=cancelled). Se lee tras hidratar para no chocar con el HTML pre-renderizado
+  const [checkoutCancelled, setCheckoutCancelled] = useState(false);
+
+  useEffect(() => {
+    setCheckoutCancelled(new URLSearchParams(search).get('checkout') === 'cancelled');
+  }, [search]);
 
   useGSAP(() => {
     return animateBatch('.g_reveal');
@@ -80,13 +89,24 @@ const ServicePage = () => {
         subtitle={copy.subtitle}
         icon={<div className="icon-tile"><PlatformIcon id={page.icon} width={30} height={30} strokeWidth={1.3} /></div>}
       >
+        {checkoutCancelled && (
+          <p role="status" className="mb-6 max-w-xl rounded-2xl border border-white/15 bg-white/[0.06] px-4 py-3 text-sm text-gray-200">{t('checkout.cancelled')}</p>
+        )}
         <PriceTag price={page.price} className="text-xl md:text-2xl text-gray-200 mb-6" />
-        <div className="flex flex-wrap gap-3">
-          <a href="#contacto" className="btn !my-0">{t('service.cta')}<ArrowRightIcon /></a>
-          {proofCases[0] && <SmartLink to={`/casos/${proofCases[0].slug}`} className="btn-ghost !my-0">{t('pages.viewCase')}: {proofCases[0].name}</SmartLink>}
-        </div>
+        {page.checkout ? (
+          // precio cerrado: se puede pagar ya o solicitar información primero
+          <div className="flex flex-wrap items-start gap-3">
+            <BuyButton page={page} />
+            <a href="#contacto" className="btn-ghost !my-0">{t('checkout.request')}</a>
+          </div>
+        ) : (
+          <div className="flex flex-wrap gap-3">
+            <a href="#contacto" className="btn !my-0">{t('service.cta')}<ArrowRightIcon /></a>
+            {proofCases[0] && <SmartLink to={`/casos/${proofCases[0].slug}`} className="btn-ghost !my-0">{t('pages.viewCase')}: {proofCases[0].name}</SmartLink>}
+          </div>
+        )}
         <p className="flex flex-wrap gap-x-5 gap-y-2 mt-5 text-sm text-gray-200">
-          {[t('contact.free'), t('contact.reply')].map((item) => (
+          {(page.checkout ? [t('checkout.secure'), t('checkout.invoice'), t('checkout.scope')] : [t('contact.free'), t('contact.reply')]).map((item) => (
             <span key={item} className="flex items-center gap-1.5"><CheckIcon width={16} height={16} />{item}</span>
           ))}
         </p>

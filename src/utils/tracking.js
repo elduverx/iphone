@@ -1,19 +1,19 @@
 import { tracking } from '../constants';
 
-// Medición de campañas: Google Analytics 4, Google Ads y Meta Pixel.
+// Medición de campañas: Google Analytics 4, Google Ads, Meta Pixel y el píxel de anuncios de ChatGPT (OpenAI).
 // Nada se carga hasta que el visitante acepta en el aviso de cookies (modo básico, RGPD/LSSI).
 
 const CONSENT_KEY = 'swiftcraft-consent';
 export const CONSENT_OPEN_EVENT = 'swiftcraft:consent-open';
 
-export const hasTracking = Boolean(tracking.gaId || tracking.adsId || tracking.metaPixelId);
+export const hasTracking = Boolean(tracking.gaId || tracking.adsId || tracking.metaPixelId || tracking.openaiPixelId);
 
 let tagsLoaded = false;
 
-// Origen de la visita (UTM, gclid…). Vive en memoria, sin cookies: viaja con el formulario
+// Origen de la visita (UTM, gclid, oppref de ChatGPT…). Vive en memoria, sin cookies: viaja con el formulario
 // para saber qué campaña trajo cada contacto, aunque el visitante rechace las cookies.
 const attribution = {};
-const ATTRIBUTION_PARAMS = ['utm_source', 'utm_medium', 'utm_campaign', 'utm_term', 'utm_content', 'gclid', 'gbraid', 'wbraid', 'fbclid'];
+const ATTRIBUTION_PARAMS = ['utm_source', 'utm_medium', 'utm_campaign', 'utm_term', 'utm_content', 'gclid', 'gbraid', 'wbraid', 'fbclid', 'oppref'];
 
 const captureAttribution = () => {
   const params = new URLSearchParams(window.location.search);
@@ -44,6 +44,11 @@ const loadScript = (src) => {
   document.head.appendChild(script);
 };
 
+const googleConsent = (state) => ({ ad_storage: state, analytics_storage: state, ad_user_data: state, ad_personalization: state });
+
+// identificador de cada conversión, para que OpenAI no la cuente dos veces si también llega por servidor
+const eventId = () => (crypto.randomUUID?.() ?? `${Date.now()}-${Math.random().toString(36).slice(2)}`);
+
 const loadTags = () => {
   if (tagsLoaded || !hasTracking) return;
   tagsLoaded = true;
@@ -55,7 +60,7 @@ const loadTags = () => {
     window.gtag = function gtag() {
       window.dataLayer.push(arguments);
     };
-    window.gtag('consent', 'default', { ad_storage: 'granted', analytics_storage: 'granted', ad_user_data: 'granted', ad_personalization: 'granted' });
+    window.gtag('consent', 'default', googleConsent('granted'));
     window.gtag('js', new Date());
     googleIds.forEach((id) => window.gtag('config', id));
     loadScript(`https://www.googletagmanager.com/gtag/js?id=${googleIds[0]}`);
@@ -76,6 +81,19 @@ const loadTags = () => {
     fbq('init', tracking.metaPixelId);
     fbq('track', 'PageView');
   }
+
+  if (tracking.openaiPixelId) {
+    // equivalente al snippet oficial de OpenAI: encola llamadas hasta que carga oaiq.min.js.
+    // No cuenta visitas por sí solo: cada evento se lanza a mano (page_viewed, lead_created…)
+    const oaiq = function oaiq() {
+      oaiq.q.push(arguments);
+    };
+    oaiq.q = [];
+    window.oaiq = oaiq;
+    loadScript('https://bzrcdn.openai.com/sdk/oaiq.min.js');
+    oaiq('init', { pixelId: tracking.openaiPixelId, debug: import.meta.env.DEV });
+    oaiq('measure', 'page_viewed', { type: 'contents' });
+  }
 };
 
 export const setConsent = (value) => {
@@ -85,10 +103,18 @@ export const setConsent = (value) => {
     // sin persistencia: se volverá a preguntar en la próxima visita
   }
   if (value === 'granted') {
+    // si ya estaban cargadas en esta visita (se habían revocado), se reactivan
+    if (tagsLoaded) {
+      window.gtag?.('consent', 'update', googleConsent('granted'));
+      window.fbq?.('consent', 'grant');
+      window.oaiq?.('consent', true);
+    }
     loadTags();
   } else if (tagsLoaded) {
-    window.gtag?.('consent', 'update', { ad_storage: 'denied', analytics_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied' });
+    window.gtag?.('consent', 'update', googleConsent('denied'));
     window.fbq?.('consent', 'revoke');
+    // además borra sus cookies (__oppref, __obref)
+    window.oaiq?.('consent', false);
   }
 };
 
@@ -106,6 +132,7 @@ export const trackLead = (params = {}) => {
   window.gtag?.('event', 'generate_lead', params);
   adsConversion(tracking.adsLeadLabel);
   window.fbq?.('track', 'Lead', params);
+  window.oaiq?.('measure', 'lead_created', { type: 'customer_action' }, { event_id: eventId() });
 };
 
 // Contacto directo: whatsapp | email | phone
@@ -114,11 +141,40 @@ export const trackContact = (method) => {
   window.gtag?.('event', 'contact', { method });
   adsConversion(tracking.adsContactLabel);
   window.fbq?.('track', 'Contact', { method });
+  window.oaiq?.('measure', 'custom', { type: 'custom' }, { custom_event_name: `contact_${method}`, event_id: eventId() });
 };
 
-// GA4 ya mide los cambios de ruta (medición mejorada); Meta necesita el aviso explícito
+// Empieza el pago online (antes de ir a Stripe). Las monedas van en ISO en mayúsculas (Stripe las da en minúsculas).
+export const trackCheckoutStart = ({ service, value, currency: rawCurrency }) => {
+  if (!canTrack()) return;
+  const currency = rawCurrency.toUpperCase();
+  window.gtag?.('event', 'begin_checkout', { value, currency, items: [{ item_id: service }] });
+  window.fbq?.('track', 'InitiateCheckout', { value, currency, content_ids: [service] });
+  window.oaiq?.('measure', 'checkout_started', { type: 'contents', amount: Math.round(value * 100), currency }, { event_id: eventId() });
+};
+
+// Venta completada (página de pago completado). El id de la sesión de Stripe evita contarla dos veces.
+export const trackPurchase = ({ service, value, currency: rawCurrency, transactionId, subscription }) => {
+  if (!canTrack()) return;
+  const currency = rawCurrency.toUpperCase();
+  window.gtag?.('event', 'purchase', { transaction_id: transactionId, value, currency, items: [{ item_id: service }] });
+  if (tracking.adsId && tracking.adsPurchaseLabel) {
+    window.gtag?.('event', 'conversion', { send_to: `${tracking.adsId}/${tracking.adsPurchaseLabel}`, value, currency, transaction_id: transactionId });
+  }
+  window.fbq?.('track', subscription ? 'Subscribe' : 'Purchase', { value, currency, content_ids: [service] }, { eventID: transactionId });
+  const amount = Math.round(value * 100);
+  if (subscription) {
+    window.oaiq?.('measure', 'subscription_created', { type: 'plan_enrollment', plan_id: service, amount, currency }, { event_id: transactionId });
+  } else {
+    window.oaiq?.('measure', 'order_created', { type: 'contents', amount, currency }, { event_id: transactionId });
+  }
+};
+
+// GA4 ya mide los cambios de ruta (medición mejorada); Meta y OpenAI necesitan el aviso explícito
 export const trackPageView = () => {
-  if (canTrack()) window.fbq?.('track', 'PageView');
+  if (!canTrack()) return;
+  window.fbq?.('track', 'PageView');
+  window.oaiq?.('measure', 'page_viewed', { type: 'contents' });
 };
 
 // Clics en enlaces de WhatsApp, email o teléfono, estén donde estén

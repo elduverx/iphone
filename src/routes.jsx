@@ -5,6 +5,8 @@ import ServicePage from './pages/ServicePage';
 import CasesIndex from './pages/CasesIndex';
 import CasePage from './pages/CasePage';
 import LegalPage from './pages/LegalPage';
+import PaymentComplete from './pages/PaymentComplete';
+import Pricing from './pages/Pricing';
 import NotFound from './pages/NotFound';
 import { servicePages } from './content/services';
 import { casePages } from './content/cases';
@@ -24,6 +26,7 @@ const pages = (lang) => {
       entry: 'src/pages/ServicePage.jsx',
       getStaticPaths: () => servicePages.map((page) => `${at('servicios')}/${en ? page.enSlug : page.slug}`),
     },
+    { path: at('precios'), element: <Pricing />, entry: 'src/pages/Pricing.jsx' },
     { path: at('casos'), element: <CasesIndex />, entry: 'src/pages/CasesIndex.jsx' },
     {
       path: `${at('casos')}/:slug`,
@@ -34,6 +37,9 @@ const pages = (lang) => {
     { path: at('aviso-legal'), element: <LegalPage page="legal" /> },
     { path: at('privacidad'), element: <LegalPage page="privacy" /> },
     { path: at('cookies'), element: <LegalPage page="cookies" /> },
+    { path: at('condiciones'), element: <LegalPage page="terms" /> },
+    // vuelta desde Stripe tras pagar
+    { path: at('pago-completado'), element: <PaymentComplete />, entry: 'src/pages/PaymentComplete.jsx' },
   ];
 };
 
