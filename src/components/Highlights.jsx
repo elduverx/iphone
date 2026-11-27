@@ -2,6 +2,7 @@ import { useGSAP } from "@gsap/react"
 import gsap from "gsap"
 import { useLanguage } from "../i18n/LanguageContext"
 import { ArrowRightIcon } from "./Icons"
+import SmartLink from "./SmartLink"
 
 import VideoCarousel from './VideoCarousel';
 
@@ -20,6 +21,10 @@ const Highlights = () => {
           <h2 id="title" className="section-heading">{t('highlights.title')}</h2>
 
           <div className="flex flex-wrap items-end gap-5">
+            <SmartLink to="/casos" className="link">
+              {t('portfolio.all')}
+              <ArrowRightIcon className="ml-1" />
+            </SmartLink>
             <a href="#contacto" className="link">
               {t('highlights.contact')}
               <ArrowRightIcon className="ml-1" />

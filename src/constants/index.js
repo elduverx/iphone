@@ -37,7 +37,7 @@ export const navLists = [
   { id: "servicios", to: "/servicios", label: { es: "Servicios", en: "Services" } },
   { id: "precios", to: "/precios", label: { es: "Precios", en: "Pricing" } },
   { id: "apps", to: "/#apps", label: { es: "Apps", en: "Apps" } },
-  { id: "casos", to: "/casos", label: { es: "Casos", en: "Case studies" } },
+  { id: "casos", to: "/casos", label: { es: "Proyectos", en: "Projects" } },
   { id: "proceso", to: "/#proceso", label: { es: "Proceso", en: "Process" } },
   { id: "estudio", to: "/#estudio", label: { es: "Estudio", en: "Studio" } },
 ];
@@ -247,6 +247,79 @@ export const publishedApps = [
     platforms: ["iPhone", "iPad"],
     price: { es: "2,99 €", en: "€2.99" },
   },
+];
+
+// Proyectos (/casos): todas las apps, filtrables por categoría. Las publicadas toman enlace e icono de publishedApps.
+export const portfolioCategories = [
+  { id: "all", label: { es: "Todos", en: "All" } },
+  { id: "vision", label: { es: "Vision Pro", en: "Vision Pro" } },
+  { id: "games", label: { es: "Juegos", en: "Games" } },
+  { id: "watch", label: { es: "Apple Watch", en: "Apple Watch" } },
+  { id: "iphone", label: { es: "iPhone y iPad", en: "iPhone & iPad" } },
+];
+
+const store = (id) => publishedApps.find((app) => app.id === id);
+
+export const portfolio = [
+  {
+    id: "nova-rift", name: "NOVA RIFT", categories: ["vision", "games"], platforms: ["Apple Vision Pro"],
+    image: "/assets/apps/nova-rift/poster.jpg", icon: "/assets/apps/nova-rift/icon.png",
+    summary: { es: "Shooter espacial para Apple Vision Pro: abre un portal de 40 m en tu salón y pilota 8 naves en 3D.", en: "Space shooter for Apple Vision Pro: open a 40 m portal in your room and pilot 8 starships in 3D." },
+  },
+  {
+    id: "duvitricky", name: "DuviTricky", categories: ["vision", "games"], platforms: ["Apple Vision Pro"],
+    icon: store("duvitricky").icon, appStoreUrl: store("duvitricky").url,
+    summary: { es: "Tres en raya espacial para Apple Vision Pro.", en: "Spatial tic-tac-toe for Apple Vision Pro." },
+  },
+  {
+    id: "horda", name: "Horda Neón", categories: ["games", "watch", "iphone"], platforms: ["iPhone", "iPad", "Mac", "Apple TV", "Apple Watch"],
+    image: "/assets/apps/horda/poster.jpg", icon: "/assets/apps/horda/icon.png", caseSlug: "horda-neon",
+    summary: { es: "Roguelite de hordas en SpriteKit: un solo proyecto para iPhone, iPad, Mac, Apple TV y Apple Watch.", en: "A SpriteKit horde roguelite: one project for iPhone, iPad, Mac, Apple TV and Apple Watch." },
+  },
+  {
+    id: "chispa", name: "Chispa", categories: ["games", "watch", "iphone"], platforms: ["iPhone", "iPad", "Apple Watch"],
+    image: "/assets/apps/chispa/poster.jpg", icon: "/assets/apps/chispa/icon.png",
+    summary: { es: "Mascota virtual para iPhone y Apple Watch: 8 mascotas, 5 habitaciones y minijuegos en la muñeca.", en: "A virtual pet for iPhone and Apple Watch: 8 pets, 5 rooms and mini-games on your wrist." },
+  },
+  {
+    id: "setpoint", name: "SetPoint", categories: ["watch", "iphone"], platforms: ["Apple Watch", "iPhone"],
+    image: "/assets/apps/setpoint/poster.jpg", icon: "/assets/apps/setpoint/icon.png",
+    summary: { es: "Marcador de pádel y tenis en la muñeca, con el entreno en Salud y analítica en el iPhone.", en: "Padel and tennis scores on your wrist, with workouts in Health and analytics on iPhone." },
+  },
+  {
+    id: "duvifit", name: "DuviFit", categories: ["watch", "iphone"], platforms: ["iPhone", "iPad", "Apple Watch"],
+    image: "/assets/apps/duvifit/poster.jpg", icon: store("duvifit").icon, appStoreUrl: store("duvifit").url, caseSlug: "duvifit",
+    summary: { es: "Rutinas y progreso en el gimnasio, con un agente de IA y app para Apple Watch.", en: "Gym routines and progress, with an AI agent and an Apple Watch app." },
+  },
+  {
+    id: "comforta", name: "Comforta", categories: ["iphone"], platforms: ["iPhone", "iPad"], client: true,
+    image: "/assets/apps/comforta/poster.jpg", icon: "/assets/apps/comforta/icon.png",
+    summary: { es: "Traslados privados en Valencia: reserva con precio cerrado, chófer en directo en el mapa y pago con Apple Pay.", en: "Private transfers in Valencia: fixed-price booking, live driver tracking and Apple Pay." },
+  },
+  {
+    id: "abogadoapp", name: "AbogadoApp", categories: ["iphone"], platforms: ["iPhone"], client: true,
+    image: "/assets/apps/abogadoapp/poster.jpg", icon: "/assets/apps/abogadoapp/icon.png",
+    summary: { es: "Apps de marca blanca para despachos de abogados: citas, expedientes, documentos y pagos.", en: "White-label apps for law firms: appointments, case files, documents and payments." },
+  },
+  {
+    id: "tipson-scan", name: "Tipson Scan", categories: ["iphone"], platforms: ["iPhone", "iPad"], client: true,
+    image: "/assets/apps/tipson-scan/poster.jpg", icon: store("tipson").icon, appStoreUrl: store("tipson").url,
+    summary: store("tipson").tagline,
+  },
+  {
+    id: "tipson-audit", name: "Tipson Audit", categories: ["iphone"], platforms: ["iPhone", "iPad"],
+    image: "/assets/apps/tipson-audit/poster.jpg", icon: "/assets/apps/tipson-audit/icon.png", caseSlug: "tipson-audit",
+    summary: { es: "Revisa contratos con IA antes de firmarlos y explica el riesgo de cada cláusula.", en: "Reviews contracts with AI before you sign and explains the risk of each clause." },
+  },
+  {
+    id: "hazte-viral", name: "Hazte Viral", categories: ["iphone"], platforms: ["iPhone", "iPad"],
+    image: "/assets/apps/hazte-viral/poster.jpg", icon: store("hazte-viral").icon, appStoreUrl: store("hazte-viral").url,
+    summary: store("hazte-viral").tagline,
+  },
+  ...["duvy", "ordenate", "teleprompter"].map((id) => ({
+    id, name: store(id).name, categories: ["iphone"], platforms: store(id).platforms,
+    icon: store(id).icon, appStoreUrl: store(id).url, summary: store(id).tagline,
+  })),
 ];
 
 // Precios "desde" públicos por idioma: euros en español (España) y dólares en inglés (USA/UK).

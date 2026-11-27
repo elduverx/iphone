@@ -33,6 +33,8 @@ const TYPES = {
   '.gif': 'image/gif',
   '.ico': 'image/x-icon',
   '.mp4': 'video/mp4',
+  '.wasm': 'application/wasm',
+  '.glb': 'model/gltf-binary',
   '.webm': 'video/webm',
   '.woff2': 'font/woff2',
   '.woff': 'font/woff',

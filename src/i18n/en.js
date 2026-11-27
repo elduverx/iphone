@@ -39,6 +39,12 @@ export default {
     from: 'From',
     vat: '', // en USA/UK no se repercute IVA
   },
+  portfolio: {
+    filter: 'Filter projects by platform',
+    results: 'projects',
+    client: 'Client project',
+    all: 'See all projects',
+  },
   inHand: {
     title: 'Your apps, in your hand.',
     subtitle: 'Spin the iPhone and look inside real apps we designed and built.',
@@ -84,15 +90,15 @@ export default {
   pages: {
     home: 'Home',
     services: 'Services',
-    cases: 'Case studies',
+    cases: 'Projects',
     servicesTitle: 'Development services for the Apple ecosystem',
     servicesH1: 'What we do for you.',
     servicesSubtitle: 'From a brand-new app to fixing, testing and updating the one you already have, on iPhone, Apple Watch, Vision Pro and the rest of the Apple ecosystem.',
     servicesDescription: 'New iPhone, Apple Watch and Vision Pro apps, app rescue, App Store rejections, QA, accessibility, iOS 26 updates and maintenance.',
-    casesTitle: 'Case studies',
+    casesTitle: 'Projects and case studies',
     casesH1: 'Made by Swiftcraft.',
-    casesSubtitle: 'Real projects: the challenge, the solution and the technology behind them.',
-    casesDescription: 'Case studies of native apps for iPhone, iPad, Mac, Apple TV and Apple Watch built by Swiftcraft.',
+    casesSubtitle: 'Apps for Vision Pro, Apple Watch, iPhone and iPad, and games. Filter by platform and open the case studies to see the challenge, the solution and the technology.',
+    casesDescription: 'Swiftcraft projects: native apps and games for Apple Vision Pro, Apple Watch, iPhone, iPad, Mac and Apple TV, with case studies.',
     viewService: 'See service',
     viewCase: 'See case study',
   },
@@ -135,7 +141,7 @@ export default {
   },
   footerNav: {
     services: 'Services',
-    cases: 'Case studies',
+    cases: 'Projects',
     studio: 'Studio',
     legal: 'Legal',
   },
