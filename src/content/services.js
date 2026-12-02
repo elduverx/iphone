@@ -42,7 +42,7 @@ export const servicePages = [
     icon: "iphone",
     need: "new-app",
     demo: "iphone",
-    proof: { apps: ["duvifit", "tipson", "duvy", "hazte-viral"], cases: ["comforta", "tipson-audit", "duvifit", "abogadoapp"] },
+    proof: { apps: ["kova-fit", "tipson", "duvy", "hazte-viral"], cases: ["comforta", "tipson-audit", "kova-fit", "abogadoapp"] },
     related: ["desarrollo-apple-watch", "desarrollo-vision-pro", "mantenimiento-apps-ios"],
     es: {
       metaTitle: "Desarrollo de apps iOS a medida en España",
@@ -282,7 +282,7 @@ export const servicePages = [
     icon: "iphone",
     need: "fix-app",
     demo: null,
-    proof: { apps: ["duvifit", "tipson", "duvy", "duvitricky", "hazte-viral", "ordenate", "teleprompter"], cases: [] },
+    proof: { apps: ["kova-fit", "tipson", "duvy", "duvitricky", "hazte-viral", "ordenate", "teleprompter"], cases: [] },
     related: ["rescate-apps-ios", "mantenimiento-apps-ios", "desarrollo-apps-ios"],
     es: {
       metaTitle: "Solución a rechazos de App Store",
@@ -366,7 +366,7 @@ export const servicePages = [
     icon: "iphone",
     need: "fix-app",
     demo: "iphone",
-    proof: { apps: [], cases: ["tipson-audit", "duvifit"] },
+    proof: { apps: [], cases: ["tipson-audit", "kova-fit"] },
     related: ["rechazo-app-store", "mantenimiento-apps-ios", "desarrollo-apps-ios"],
     es: {
       metaTitle: "Rescate y arreglo de apps iOS",
@@ -446,7 +446,7 @@ export const servicePages = [
     icon: "watch",
     need: "new-app",
     demo: "watch",
-    proof: { apps: ["duvifit", "secondmind", "chispa"], cases: ["setpoint", "chispa", "duvifit", "horda-neon"] },
+    proof: { apps: ["kova-fit", "secondmind", "chispa"], cases: ["setpoint", "chispa", "kova-fit", "horda-neon"] },
     related: ["desarrollo-apps-ios", "desarrollo-vision-pro", "mantenimiento-apps-ios"],
     es: {
       metaTitle: "Desarrollo de apps para Apple Watch",
@@ -479,7 +479,7 @@ export const servicePages = [
         { q: "¿Cuánto cuesta?", a: costEs(`Una app de Apple Watch que acompaña a tu app de iPhone parte de ${es(PRICES.watch)} + IVA. Depende de las funciones, HealthKit y las complicaciones: tras la primera llamada recibes un presupuesto cerrado.`, "Depende de las funciones, HealthKit y las complicaciones: tras la primera llamada recibes un presupuesto cerrado.") },
         { q: "¿Necesito tener ya una app de iPhone?", a: "No. Desde watchOS 6 una app de Apple Watch puede ser independiente, aunque lo habitual es que acompañe a una app de iPhone." },
         { q: "¿Qué datos de salud se pueden usar?", a: "Con el permiso del usuario, HealthKit da acceso a entrenos, frecuencia cardiaca, pasos, sueño y muchos más. Solo pedimos los que tu app necesita." },
-        { q: "¿Tenéis apps de Apple Watch publicadas?", a: "Sí. DuviFit, nuestra app de entrenamiento, está en la App Store con app de Apple Watch para entrenar sin tocar el teléfono." },
+        { q: "¿Tenéis apps de Apple Watch publicadas?", a: "Sí. Kova Fit, nuestra app de entrenamiento, está en la App Store con app de Apple Watch para entrenar sin tocar el teléfono." },
         { q: "¿Se puede añadir el reloj a una app que ya existe?", a: "Sí. Es uno de los encargos más habituales: añadimos el target de watchOS a tu proyecto actual." },
       ],
     },
@@ -514,7 +514,7 @@ export const servicePages = [
         { q: "How much does it cost?", a: costEn(`An Apple Watch app that accompanies your iPhone app starts at ${us(PRICES.watch)}. It depends on features, HealthKit and complications: after the first call you get a fixed quote.`, "It depends on features, HealthKit and complications: after the first call you get a fixed quote.") },
         { q: "Do I need an iPhone app first?", a: "No. Since watchOS 6 an Apple Watch app can be standalone, although it usually accompanies an iPhone app." },
         { q: "What health data can be used?", a: "With the user's permission, HealthKit gives access to workouts, heart rate, steps, sleep and much more. We only request what your app needs." },
-        { q: "Do you have Apple Watch apps on the App Store?", a: "Yes. DuviFit, our training app, is on the App Store with an Apple Watch app to train without touching the phone." },
+        { q: "Do you have Apple Watch apps on the App Store?", a: "Yes. Kova Fit, our training app, is on the App Store with an Apple Watch app to train without touching the phone." },
         { q: "Can you add the watch to an existing app?", a: "Yes. It's one of the most common requests: we add the watchOS target to your current project." },
       ],
     },
@@ -615,7 +615,7 @@ export const servicePages = [
     icon: "iphone",
     need: "fix-app",
     demo: null,
-    proof: { apps: ["duvifit", "tipson", "duvy", "duvitricky", "hazte-viral", "ordenate", "teleprompter"], cases: [] },
+    proof: { apps: ["kova-fit", "tipson", "duvy", "duvitricky", "hazte-viral", "ordenate", "teleprompter"], cases: [] },
     related: ["rescate-apps-ios", "rechazo-app-store", "desarrollo-apps-ios"],
     es: {
       metaTitle: "Mantenimiento de apps iOS",
@@ -699,7 +699,7 @@ export const servicePages = [
     icon: "qa",
     need: "fix-app",
     demo: null,
-    proof: { apps: ["tipson", "duvifit", "duvy", "hazte-viral"], cases: [] },
+    proof: { apps: ["tipson", "kova-fit", "duvy", "hazte-viral"], cases: [] },
     related: ["rescate-apps-ios", "accesibilidad-apps-ios", "mantenimiento-apps-ios"],
     es: {
       metaTitle: "QA y testing de apps iOS",
@@ -860,7 +860,7 @@ export const servicePages = [
     icon: "update",
     need: "fix-app",
     demo: null,
-    proof: { apps: ["tipson", "duvifit", "duvy", "hazte-viral"], cases: [] },
+    proof: { apps: ["tipson", "kova-fit", "duvy", "hazte-viral"], cases: [] },
     related: ["mantenimiento-apps-ios", "rescate-apps-ios", "rechazo-app-store"],
     es: {
       metaTitle: "Actualizar tu app a la nueva versión de iOS",
@@ -938,7 +938,7 @@ export const servicePages = [
     icon: "mac",
     need: "other",
     demo: null,
-    proof: { apps: [], cases: ["tipson-audit", "duvifit", "horda-neon"] },
+    proof: { apps: [], cases: ["tipson-audit", "kova-fit", "horda-neon"] },
     related: ["desarrollador-ios-por-horas", "desarrollo-apps-ios", "desarrollo-apple-watch"],
     es: {
       metaTitle: "Desarrollo iOS en marca blanca para agencias",
@@ -1016,7 +1016,7 @@ export const servicePages = [
     icon: "team",
     need: "other",
     demo: null,
-    proof: { apps: [], cases: ["tipson-audit", "duvifit", "horda-neon"] },
+    proof: { apps: [], cases: ["tipson-audit", "kova-fit", "horda-neon"] },
     related: ["marca-blanca-agencias", "testing-qa-apps-ios", "rescate-apps-ios"],
     es: {
       metaTitle: "Desarrollador iOS por horas para tu equipo",

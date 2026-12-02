@@ -199,6 +199,12 @@ const sendFile = (req, res, { file, info }, pathname, status = 200) => {
     .pipe(res);
 };
 
+// páginas que cambiaron de dirección: 301, para que Google y los enlaces antiguos pasen a la nueva
+const MOVED = {
+  '/casos/duvifit': '/casos/kova-fit', // DuviFit se llama Kova Fit en la App Store
+  '/en/case-studies/duvifit': '/en/case-studies/kova-fit',
+};
+
 const PRICING_FALLBACK = {
   '/precios': { lang: 'es', to: '/servicios' },
   '/en/pricing': { lang: 'en', to: '/en/services' },
@@ -220,6 +226,12 @@ const serveStatic = async (req, res, url) => {
   if (clean !== pathname) {
     res.statusCode = 308;
     res.setHeader('Location', clean + search);
+    return res.end();
+  }
+
+  if (MOVED[pathname]) {
+    res.statusCode = 301;
+    res.setHeader('Location', MOVED[pathname] + search);
     return res.end();
   }
 
