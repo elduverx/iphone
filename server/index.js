@@ -12,6 +12,7 @@ import { fileURLToPath } from 'node:url';
 import contact from '../api/contact.js';
 import checkout from '../api/checkout.js';
 import { POST as stripeWebhook } from '../api/stripe-webhook.js';
+import { SHOW_PRICES } from '../src/constants/site.js';
 
 const ROOT = fileURLToPath(new URL('../dist', import.meta.url));
 const PORT = Number(process.env.PORT) || 3000;
@@ -198,6 +199,11 @@ const sendFile = (req, res, { file, info }, pathname, status = 200) => {
     .pipe(res);
 };
 
+const PRICING_FALLBACK = {
+  '/precios': { lang: 'es', to: '/servicios' },
+  '/en/pricing': { lang: 'en', to: '/en/services' },
+};
+
 const serveStatic = async (req, res, url) => {
   if (req.method !== 'GET' && req.method !== 'HEAD') {
     res.setHeader('Allow', 'GET, HEAD');
@@ -214,6 +220,15 @@ const serveStatic = async (req, res, url) => {
   if (clean !== pathname) {
     res.statusCode = 308;
     res.setHeader('Location', clean + search);
+    return res.end();
+  }
+
+  // sin precios publicados no existe /precios: los enlaces antiguos (anuncios, Google) van a servicios.
+  // 302 y no 301 para que los navegadores no lo recuerden si se vuelven a publicar (constants/site.js)
+  const hiddenPricing = PRICING_FALLBACK[pathname];
+  if (hiddenPricing && !SHOW_PRICES[hiddenPricing.lang]) {
+    res.statusCode = 302;
+    res.setHeader('Location', hiddenPricing.to + search);
     return res.end();
   }
 

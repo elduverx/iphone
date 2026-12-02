@@ -11,6 +11,7 @@ import NotFound from './pages/NotFound';
 import { servicePages } from './content/services';
 import { casePages } from './content/cases';
 import { enSections } from './i18n/paths';
+import { SHOW_PRICES } from './constants/site';
 
 // Páginas de un idioma. El español va en la raíz; el inglés, en /en con secciones y slugs traducidos
 // (ver i18n/paths.js). Cada ruta se pre-renderiza a HTML estático en el build (vite-react-ssg).
@@ -26,7 +27,8 @@ const pages = (lang) => {
       entry: 'src/pages/ServicePage.jsx',
       getStaticPaths: () => servicePages.map((page) => `${at('servicios')}/${en ? page.enSlug : page.slug}`),
     },
-    { path: at('precios'), element: <Pricing />, entry: 'src/pages/Pricing.jsx' },
+    // sin precios publicados no hay página de precios (server/index.js redirige la URL a servicios)
+    ...(SHOW_PRICES[lang] ? [{ path: at('precios'), element: <Pricing />, entry: 'src/pages/Pricing.jsx' }] : []),
     { path: at('casos'), element: <CasesIndex />, entry: 'src/pages/CasesIndex.jsx' },
     {
       path: `${at('casos')}/:slug`,

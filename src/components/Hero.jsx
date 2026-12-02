@@ -104,10 +104,10 @@ const Hero = () => {
           </a>
         </div>
 
-        <a href="#servicios" className="hero-in group text-link flex items-center gap-1 mt-5 text-sm md:text-base font-semibold max-w-xl [animation-delay:280ms]">
+        <SmartLink to="/servicios" className="hero-in group text-link flex items-center gap-1 mt-5 text-sm md:text-base font-semibold max-w-xl [animation-delay:280ms]">
           {t('hero.fixLink')}
           <ArrowRightIcon className="shrink-0 transition-transform group-hover:translate-x-1" />
-        </a>
+        </SmartLink>
 
         <ul className="hero-in flex flex-wrap justify-center gap-x-5 gap-y-2 mt-6 text-sm text-gray-200 [animation-delay:320ms]">
           {trust.map((item) => (

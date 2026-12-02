@@ -10,4 +10,4 @@ cd marketing/ads
 sips -z 800 800 ad@2x.png --out ad-800x800.png && rm ad@2x.png
 ```
 
-El precio del anuncio debe coincidir con el de la landing (`PRICES` en `src/content/services.js`).
+La web no publica precios (`SHOW_PRICES` en `src/constants/site.js`), así que el anuncio tampoco: si algún día se publican, la cifra del anuncio debe coincidir con la de la landing (`PRICES` en `src/content/services.js`).

@@ -1,17 +1,22 @@
 import { useGSAP } from '@gsap/react'
 import { animateBatch, animateWithGsap } from '../utils/animations';
-import { capabilities, onlinePayments, services } from '../constants';
+import { capabilities, onlinePayments, services, showPrices } from '../constants';
 import { getServicePage } from '../content/services';
 import { useLanguage } from '../i18n/LanguageContext';
 import { ArrowRightIcon } from './Icons';
 import SmartLink from './SmartLink';
 import PriceTag from './PriceTag';
 
-// Cada tarjeta entera lleva a la página del servicio; las `featured` ocupan dos columnas. Con el orden de
-// constants (destacada, 4 normales, destacada, 4 normales, destacada, 2 normales) y la de presupuesto a dos
-// columnas al final, las filas quedan completas: 18 huecos, 6 filas de 3 y 9 de 2.
+// En la portada, solo los servicios que más venden: el resto, en /servicios (la tarjeta "N servicios más").
+// Cada tarjeta entera lleva a la página del servicio; las `featured` ocupan dos columnas. Con este orden
+// (destacada, normal · normal, destacada · destacada, "más") las filas quedan completas a 3 columnas y a 2,
+// y la de presupuesto ocupa la fila entera al final.
+const HOME_SERVICES = ['new-app', 'rescue', 'rejection', 'digital', 'vision'];
+const homeServices = HOME_SERVICES.map((id) => services.find((service) => service.id === id));
+const otherServices = services.filter((service) => !HOME_SERVICES.includes(service.id));
+
 const Services = () => {
-  const { t, tr } = useLanguage();
+  const { t, tr, lang } = useLanguage();
 
   useGSAP(() => {
     animateWithGsap('#services_title', { y: 0, opacity: 1 })
@@ -27,7 +32,7 @@ const Services = () => {
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 md:gap-5">
-          {services.map((service, i) => {
+          {homeServices.map((service, i) => {
             const isFeatured = service.featured;
             const servicePage = getServicePage(service.page);
             return (
@@ -51,7 +56,17 @@ const Services = () => {
             );
           })}
 
-          <div className="g_service opacity-0 translate-y-[60px] md:col-span-2 flex flex-col sm:flex-row sm:items-end justify-between gap-6 rounded-3xl p-6 md:p-8 border border-forge/40 bg-gradient-to-br from-forge/15 via-neutral-950 to-neutral-950 shadow-[0_0_80px_-30px_rgba(255,106,26,0.5)]">
+          <SmartLink to="/servicios" className="platform-card spotlight group g_service md:col-span-2 lg:col-span-1">
+            <span className="text-forge text-sm font-semibold mb-3 md:mb-4">+{otherServices.length}</span>
+            <h3 className="text-2xl font-semibold mb-3">{t('services.moreCount')}</h3>
+            <p className="text-gray leading-relaxed mb-5 md:mb-6">{otherServices.map((service) => tr(service.title)).join(' · ')}</p>
+            <span className="mt-auto text-link flex items-center text-sm font-semibold">
+              {t('services.all')}
+              <ArrowRightIcon className="ml-1 transition-transform group-hover:translate-x-1" />
+            </span>
+          </SmartLink>
+
+          <div className="g_service opacity-0 translate-y-[60px] md:col-span-2 lg:col-span-3 flex flex-col sm:flex-row sm:items-end justify-between gap-6 rounded-3xl p-6 md:p-8 border border-forge/40 bg-gradient-to-br from-forge/15 via-neutral-950 to-neutral-950 shadow-[0_0_80px_-30px_rgba(255,106,26,0.5)]">
             <div>
               <h3 className="text-2xl md:text-3xl font-semibold">{t('services.ctaTitle')}</h3>
               <p className="text-gray-200 mt-3 max-w-xl leading-relaxed">{t('services.ctaText')}</p>
@@ -63,10 +78,12 @@ const Services = () => {
           </div>
         </div>
 
-        <SmartLink to="/precios" className="group text-link inline-flex items-center gap-1 mt-8 text-lg font-semibold">
-          {t('pricing.seeAll')}
-          <ArrowRightIcon className="transition-transform group-hover:translate-x-1" />
-        </SmartLink>
+        {showPrices[lang] && (
+          <SmartLink to="/precios" className="group text-link inline-flex items-center gap-1 mt-8 text-lg font-semibold">
+            {t('pricing.seeAll')}
+            <ArrowRightIcon className="transition-transform group-hover:translate-x-1" />
+          </SmartLink>
+        )}
 
         <p className="text-gray text-sm font-semibold mt-14 mb-4">{t('services.more')}</p>
         <ul className="flex flex-wrap gap-2">

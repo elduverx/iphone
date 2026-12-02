@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
 import { useLocation } from 'react-router-dom';
 import { logoMark } from '../utils';
-import { brand, navLists } from '../constants';
+import { brand, navLists, showPrices } from '../constants';
 import { useLanguage } from '../i18n/LanguageContext';
 import { localizePath } from '../i18n/paths';
 import LanguageToggle from './LanguageToggle';
@@ -13,6 +13,7 @@ const Navbar = () => {
   const { pathname } = useLocation();
   const [open, setOpen] = useState(false);
   const [activeSection, setActiveSection] = useState(null);
+  const links = navLists.filter((nav) => !nav.prices || showPrices[lang]);
 
   // en la home, resalta el enlace de la sección visible
   useEffect(() => {
@@ -43,7 +44,7 @@ const Navbar = () => {
         </SmartLink>
 
         <div className="flex flex-1 justify-center max-md:hidden">
-          {navLists.map((nav) => (
+          {links.map((nav) => (
             <SmartLink
               key={nav.id}
               to={nav.to}
@@ -76,7 +77,7 @@ const Navbar = () => {
 
       {open && (
         <div className="md:hidden flex flex-col pb-6 pt-2">
-          {navLists.map((nav) => (
+          {links.map((nav) => (
             <SmartLink key={nav.id} to={nav.to} onClick={() => setOpen(false)} className="py-3 text-2xl font-semibold text-gray-200 hover:text-white border-b border-white/5">
               {tr(nav.label)}
             </SmartLink>

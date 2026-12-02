@@ -204,7 +204,7 @@ export const casePages = [
     name: "Chispa",
     icon: "/assets/apps/chispa/icon.png",
     platforms: ["iPhone", "iPad", "Apple Watch"],
-    appStoreUrl: "",
+    appStoreUrl: "https://apps.apple.com/es/app/chispa-mascota-del-reloj/id6838738848",
     tech: ["SwiftUI", "watchOS", "WidgetKit", "WatchConnectivity", "HealthKit", "Core Motion", "Core Haptics", "StoreKit 2", "Swift Testing"],
     media: [
       { device: "wide", src: "/assets/apps/chispa/preview.mp4", poster: "/assets/apps/chispa/poster.jpg" },
@@ -300,7 +300,7 @@ export const casePages = [
     name: "Comforta",
     icon: "/assets/apps/comforta/icon.png",
     platforms: ["iPhone", "iPad"],
-    appStoreUrl: "",
+    appStoreUrl: "https://apps.apple.com/es/app/comforta-traslados-valencia/id6803968773",
     tech: ["SwiftUI", "MapKit", "Core Location", "Apple Pay", "Sign in with Apple", "UserNotifications", "Redsys"],
     media: [
       { device: "wide", src: "/assets/apps/comforta/preview.mp4", poster: "/assets/apps/comforta/poster.jpg" },

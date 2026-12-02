@@ -8,6 +8,7 @@
 // enSlug: slug de la versión en inglés (/en/services/<enSlug>)
 
 import { formatPrice } from "../utils/index.js";
+import { SHOW_PRICES } from "../constants/site.js";
 
 // amount: euros sin IVA (España). usd: dólares para la versión inglesa (USA/UK), sin IVA porque a un cliente
 // de fuera de la UE no se le repercute. Referencias: contratista iOS en USA ~85 $/h de media y 95-160 $/h senior;
@@ -29,6 +30,9 @@ const PRICES = {
 };
 const es = (price) => formatPrice(price, "es");
 const us = (price) => formatPrice(price, "en");
+// respuestas sobre el coste: con la cifra donde se publican precios (SHOW_PRICES en constants/site.js); si no, sin cifra
+const costEs = (withPrice, withoutPrice) => (SHOW_PRICES.es ? withPrice : withoutPrice);
+const costEn = (withPrice, withoutPrice) => (SHOW_PRICES.en ? withPrice : withoutPrice);
 
 export const servicePages = [
   {
@@ -69,7 +73,7 @@ export const servicePages = [
       ],
       demoCaption: "Tipson Audit en iPhone: grabación real de una app desarrollada por el estudio.",
       faqs: [
-        { q: "¿Cuánto cuesta una app?", a: `Un MVP para iPhone y iPad parte de ${es(PRICES.app)} + IVA. El precio final depende del alcance, las integraciones y las plataformas: tras una primera llamada gratuita recibes un presupuesto cerrado y por fases, sin sorpresas.` },
+        { q: "¿Cuánto cuesta una app?", a: costEs(`Un MVP para iPhone y iPad parte de ${es(PRICES.app)} + IVA. El precio final depende del alcance, las integraciones y las plataformas: tras una primera llamada gratuita recibes un presupuesto cerrado y por fases, sin sorpresas.`, "Depende del alcance, las integraciones y las plataformas. Tras una primera llamada gratuita recibes un presupuesto cerrado y por fases, sin sorpresas.") },
         { q: "¿Cuánto se tarda?", a: "Un MVP bien acotado suele llevar entre 6 y 12 semanas. En el descubrimiento fijamos un calendario por fases con entregas semanales." },
         { q: "¿La app funcionará también en iPad?", a: "Sí. Diseñamos con layouts adaptativos para que la misma app funcione bien en iPhone y iPad. Si lo necesitas, también la llevamos a Mac, Apple Watch o Vision Pro." },
         { q: "¿Y Android?", a: "Nos especializamos en el ecosistema Apple. Si necesitas Android, podemos coordinarnos con tu equipo o con otro proveedor usando el mismo backend y el mismo diseño." },
@@ -104,7 +108,7 @@ export const servicePages = [
       ],
       demoCaption: "Tipson Audit on iPhone: a real recording of an app built by the studio.",
       faqs: [
-        { q: "How much does an app cost?", a: `An iPhone and iPad MVP starts at ${us(PRICES.app)}. The final price depends on scope, integrations and platforms: after a free first call you get a fixed, phased quote with no surprises.` },
+        { q: "How much does an app cost?", a: costEn(`An iPhone and iPad MVP starts at ${us(PRICES.app)}. The final price depends on scope, integrations and platforms: after a free first call you get a fixed, phased quote with no surprises.`, "It depends on scope, integrations and platforms. After a free first call you get a fixed, phased quote with no surprises.") },
         { q: "How long does it take?", a: "A well-scoped MVP usually takes 6 to 12 weeks. During discovery we set a phased schedule with weekly deliveries." },
         { q: "Will the app also work on iPad?", a: "Yes. We design adaptive layouts so the same app works well on iPhone and iPad. If you need it, we also bring it to Mac, Apple Watch or Vision Pro." },
         { q: "What about Android?", a: "We specialize in the Apple ecosystem. If you need Android, we can coordinate with your team or another provider using the same backend and design." },
@@ -148,7 +152,7 @@ export const servicePages = [
       ],
       demoCaption: "Tipson Audit en iPhone: análisis de contratos con IA y suscripción Pro con StoreKit 2.",
       faqs: [
-        { q: "¿Cuánto cuesta?", a: `Una primera versión con suscripción, backend e IA parte de ${es(PRICES.saas)} + IVA. Tras una llamada gratuita recibes un presupuesto cerrado y por fases.` },
+        { q: "¿Cuánto cuesta?", a: costEs(`Una primera versión con suscripción, backend e IA parte de ${es(PRICES.saas)} + IVA. Tras una llamada gratuita recibes un presupuesto cerrado y por fases.`, "Depende de las funciones, el backend y la IA que necesites. Tras una llamada gratuita recibes un presupuesto cerrado y por fases.") },
         { q: "¿Habéis hecho apps así?", a: "Sí. Tipson Scan, un escáner de tickets y facturas con IA para autónomos, es un proyecto para un cliente publicado en la App Store. También hemos hecho Duvy, para controlar cobros pendientes, y Tipson Audit, que revisa contratos con IA." },
         { q: "¿Cómo se cobra la suscripción?", a: "Dentro de la app, con las compras in-app de Apple (StoreKit 2), como pide Apple para el contenido digital. Si vendes también por web, conectamos los dos sistemas." },
         { q: "¿De quién es el producto?", a: "Tuyo: código, cuentas, marca y clientes. Nosotros lo construimos y, si quieres, lo mantenemos." },
@@ -182,7 +186,7 @@ export const servicePages = [
       ],
       demoCaption: "Tipson Audit on iPhone: AI contract review with a Pro subscription built on StoreKit 2.",
       faqs: [
-        { q: "How much does it cost?", a: `A first version with subscriptions, a backend and AI starts at ${us(PRICES.saas)}. After a free call you get a fixed, phased quote.` },
+        { q: "How much does it cost?", a: costEn(`A first version with subscriptions, a backend and AI starts at ${us(PRICES.saas)}. After a free call you get a fixed, phased quote.`, "It depends on the features, backend and AI you need. After a free call you get a fixed, phased quote.") },
         { q: "Have you built apps like this?", a: "Yes. Tipson Scan, an AI receipt and invoice scanner for freelancers, is a client project live on the App Store. We've also built Duvy, for tracking pending payments, and Tipson Audit, which reviews contracts with AI." },
         { q: "How is the subscription charged?", a: "In the app, with Apple's in-app purchases (StoreKit 2), as Apple asks for digital content. If you also sell on the web, we connect both systems." },
         { q: "Who owns the product?", a: "You do: code, accounts, brand and customers. We build it and, if you want, maintain it." },
@@ -196,7 +200,7 @@ export const servicePages = [
     icon: "business",
     need: "new-app",
     demo: null,
-    proof: { apps: [], cases: ["comforta", "abogadoapp"] },
+    proof: { apps: ["moverscan", "obraproof"], cases: ["comforta", "abogadoapp"] },
     related: ["apps-saas-suscripcion", "desarrollo-apps-ios", "mantenimiento-apps-ios"],
     es: {
       metaTitle: "Digitalización de empresas: apps a medida",
@@ -226,7 +230,7 @@ export const servicePages = [
       ],
       demoCaption: "",
       faqs: [
-        { q: "¿Cuánto cuesta?", a: `Un proyecto con app y panel web parte de ${es(PRICES.digital)} + IVA. Después, una cuota mensual desde ${es(PRICES.maintenance)} + IVA cubre servidores, copias de seguridad, soporte y actualizaciones.` },
+        { q: "¿Cuánto cuesta?", a: costEs(`Un proyecto con app y panel web parte de ${es(PRICES.digital)} + IVA. Después, una cuota mensual desde ${es(PRICES.maintenance)} + IVA cubre servidores, copias de seguridad, soporte y actualizaciones.`, "Depende de los procesos que digitalicemos y del tamaño de tu equipo. Tras una llamada gratuita recibes un presupuesto cerrado del proyecto (app y panel web) y de la cuota mensual que cubre servidores, copias de seguridad, soporte y actualizaciones.") },
         { q: "¿Mis datos están seguros?", a: "Sí. Los datos son tuyos, se guardan en servidores en la Unión Europea con copias de seguridad y puedes exportarlos cuando quieras." },
         { q: "¿Y si mi equipo no es muy tecnológico?", a: "Diseñamos pantallas sencillas, con botones grandes y pocos pasos, y las probamos con ellos antes de lanzarlas." },
         { q: "¿Funciona en Android?", a: "La app de campo es nativa para iPhone y iPad, y el panel web funciona en cualquier ordenador. El backend queda preparado para conectar también una app Android si tu equipo la necesita." },
@@ -260,7 +264,7 @@ export const servicePages = [
       ],
       demoCaption: "",
       faqs: [
-        { q: "How much does it cost?", a: `A project with an app and a web dashboard starts at ${us(PRICES.digital)}, then a monthly fee from ${us(PRICES.maintenance)} covers servers, backups, support and updates.` },
+        { q: "How much does it cost?", a: costEn(`A project with an app and a web dashboard starts at ${us(PRICES.digital)}, then a monthly fee from ${us(PRICES.maintenance)} covers servers, backups, support and updates.`, "It depends on the processes we digitalize and the size of your team. After a free call you get a fixed quote for the project (app and web dashboard) and for the monthly fee covering servers, backups, support and updates.") },
         { q: "Is my data safe?", a: "Yes. The data is yours, it's stored on servers in the European Union with backups, and you can export it whenever you want." },
         { q: "What if my team isn't very tech-savvy?", a: "We design simple screens, with large buttons and few steps, and test them with your team before launch." },
         { q: "Does it work on Android?", a: "The field app is native for iPhone and iPad, and the web dashboard works on any computer. The backend is ready to connect an Android app too if your team needs one." },
@@ -308,7 +312,7 @@ export const servicePages = [
       ],
       demoCaption: "",
       faqs: [
-        { q: "¿Cuánto cuesta?", a: `Desde ${es(PRICES.rejection)} + IVA por el diagnóstico, las correcciones y el reenvío. Si Apple pide cambios grandes (por ejemplo, rehacer las compras in-app), te damos un presupuesto cerrado antes de tocar nada.` },
+        { q: "¿Cuánto cuesta?", a: costEs(`Desde ${es(PRICES.rejection)} + IVA por el diagnóstico, las correcciones y el reenvío. Si Apple pide cambios grandes (por ejemplo, rehacer las compras in-app), te damos un presupuesto cerrado antes de tocar nada.`, "Un precio cerrado por el diagnóstico, las correcciones y el reenvío, que conoces antes de empezar. Si Apple pide cambios grandes (por ejemplo, rehacer las compras in-app), te damos un presupuesto cerrado antes de tocar nada.") },
         { q: "¿Cuánto tarda en resolverse?", a: "Apple suele revisar las apps en uno o dos días. Nuestra parte depende del motivo del rechazo: tras el diagnóstico te damos un plazo concreto." },
         { q: "¿Necesitáis mi contraseña de Apple?", a: "No, nunca. Nos invitas a App Store Connect con un rol limitado y, si hace falta, al repositorio del proyecto." },
         { q: "La app la hizo otra persona, ¿podéis ayudar?", a: "Sí. Trabajamos sobre el proyecto tal como está, aunque no lo hayamos hecho nosotros." },
@@ -343,7 +347,7 @@ export const servicePages = [
       ],
       demoCaption: "",
       faqs: [
-        { q: "How much does it cost?", a: `From ${us(PRICES.rejection)} for the diagnosis, fixes and resubmission. If Apple asks for big changes (for example, rebuilding in-app purchases), you get a fixed quote before we touch anything.` },
+        { q: "How much does it cost?", a: costEn(`From ${us(PRICES.rejection)} for the diagnosis, fixes and resubmission. If Apple asks for big changes (for example, rebuilding in-app purchases), you get a fixed quote before we touch anything.`, "A fixed price for the diagnosis, fixes and resubmission, which you know before we start. If Apple asks for big changes (for example, rebuilding in-app purchases), you get a fixed quote before we touch anything.") },
         { q: "How long does it take?", a: "Apple usually reviews apps within a day or two. Our part depends on the rejection reason: after the diagnosis we give you a concrete timeline." },
         { q: "Do you need my Apple password?", a: "No, never. You invite us to App Store Connect with a limited role and, if needed, to the project repository." },
         { q: "Someone else built the app, can you help?", a: "Yes. We work on the project as it is, even if we didn't build it." },
@@ -392,7 +396,7 @@ export const servicePages = [
       ],
       demoCaption: "Tipson Audit en iPhone: así de fluida debe sentirse una app nativa bien construida.",
       faqs: [
-        { q: "¿Cuánto cuesta?", a: `La auditoría parte de ${es(PRICES.audit)} + IVA e incluye un informe priorizado. Con él te damos un presupuesto cerrado y por fases para los arreglos.` },
+        { q: "¿Cuánto cuesta?", a: costEs(`La auditoría parte de ${es(PRICES.audit)} + IVA e incluye un informe priorizado. Con él te damos un presupuesto cerrado y por fases para los arreglos.`, "La auditoría tiene un precio cerrado e incluye un informe priorizado. Con él te damos un presupuesto cerrado y por fases para los arreglos.") },
         { q: "¿Trabajáis con código en Objective-C?", a: "Sí. Mantenemos código en Objective-C y, si tiene sentido, lo migramos a Swift por partes sin parar la app." },
         { q: "¿Merece la pena arreglarla o es mejor rehacerla?", a: "Depende del estado del código. La auditoría sirve justo para eso: te damos una recomendación razonada antes de que gastes en la opción equivocada." },
         { q: "¿Qué necesitáis para empezar?", a: "Acceso al repositorio y una invitación a App Store Connect con un rol limitado. Si no tienes el código, cuéntanoslo y vemos opciones." },
@@ -427,7 +431,7 @@ export const servicePages = [
       ],
       demoCaption: "Tipson Audit on iPhone: this is how smooth a well-built native app should feel.",
       faqs: [
-        { q: "How much does it cost?", a: `The audit starts at ${us(PRICES.audit)} and includes a prioritized report. Based on it, you get a fixed, phased quote for the fixes.` },
+        { q: "How much does it cost?", a: costEn(`The audit starts at ${us(PRICES.audit)} and includes a prioritized report. Based on it, you get a fixed, phased quote for the fixes.`, "The audit has a fixed price and includes a prioritized report. Based on it, you get a fixed, phased quote for the fixes.") },
         { q: "Do you work with Objective-C code?", a: "Yes. We maintain Objective-C code and, when it makes sense, migrate it to Swift piece by piece without stopping the app." },
         { q: "Should I fix it or rebuild it?", a: "It depends on the state of the code. That's exactly what the audit is for: a reasoned recommendation before you spend on the wrong option." },
         { q: "What do you need to start?", a: "Access to the repository and an App Store Connect invitation with a limited role. If you don't have the code, tell us and we'll look at options." },
@@ -442,7 +446,7 @@ export const servicePages = [
     icon: "watch",
     need: "new-app",
     demo: "watch",
-    proof: { apps: ["duvifit"], cases: ["setpoint", "chispa", "duvifit", "horda-neon"] },
+    proof: { apps: ["duvifit", "secondmind", "chispa"], cases: ["setpoint", "chispa", "duvifit", "horda-neon"] },
     related: ["desarrollo-apps-ios", "desarrollo-vision-pro", "mantenimiento-apps-ios"],
     es: {
       metaTitle: "Desarrollo de apps para Apple Watch",
@@ -472,7 +476,7 @@ export const servicePages = [
       ],
       demoCaption: "Horda Neón en Apple Watch: capturas reales de un juego del estudio adaptado a la muñeca.",
       faqs: [
-        { q: "¿Cuánto cuesta?", a: `Una app de Apple Watch que acompaña a tu app de iPhone parte de ${es(PRICES.watch)} + IVA. Depende de las funciones, HealthKit y las complicaciones: tras la primera llamada recibes un presupuesto cerrado.` },
+        { q: "¿Cuánto cuesta?", a: costEs(`Una app de Apple Watch que acompaña a tu app de iPhone parte de ${es(PRICES.watch)} + IVA. Depende de las funciones, HealthKit y las complicaciones: tras la primera llamada recibes un presupuesto cerrado.`, "Depende de las funciones, HealthKit y las complicaciones: tras la primera llamada recibes un presupuesto cerrado.") },
         { q: "¿Necesito tener ya una app de iPhone?", a: "No. Desde watchOS 6 una app de Apple Watch puede ser independiente, aunque lo habitual es que acompañe a una app de iPhone." },
         { q: "¿Qué datos de salud se pueden usar?", a: "Con el permiso del usuario, HealthKit da acceso a entrenos, frecuencia cardiaca, pasos, sueño y muchos más. Solo pedimos los que tu app necesita." },
         { q: "¿Tenéis apps de Apple Watch publicadas?", a: "Sí. DuviFit, nuestra app de entrenamiento, está en la App Store con app de Apple Watch para entrenar sin tocar el teléfono." },
@@ -507,7 +511,7 @@ export const servicePages = [
       ],
       demoCaption: "Horda Neón on Apple Watch: real captures of a studio game adapted to the wrist.",
       faqs: [
-        { q: "How much does it cost?", a: `An Apple Watch app that accompanies your iPhone app starts at ${us(PRICES.watch)}. It depends on features, HealthKit and complications: after the first call you get a fixed quote.` },
+        { q: "How much does it cost?", a: costEn(`An Apple Watch app that accompanies your iPhone app starts at ${us(PRICES.watch)}. It depends on features, HealthKit and complications: after the first call you get a fixed quote.`, "It depends on features, HealthKit and complications: after the first call you get a fixed quote.") },
         { q: "Do I need an iPhone app first?", a: "No. Since watchOS 6 an Apple Watch app can be standalone, although it usually accompanies an iPhone app." },
         { q: "What health data can be used?", a: "With the user's permission, HealthKit gives access to workouts, heart rate, steps, sleep and much more. We only request what your app needs." },
         { q: "Do you have Apple Watch apps on the App Store?", a: "Yes. DuviFit, our training app, is on the App Store with an Apple Watch app to train without touching the phone." },
@@ -555,7 +559,7 @@ export const servicePages = [
       ],
       demoCaption: "DuviTricky: nuestro juego de tres en raya, publicado en la App Store para Vision Pro.",
       faqs: [
-        { q: "¿Cuánto cuesta?", a: `Una app nativa de visionOS parte de ${es(PRICES.vision)} + IVA. Las experiencias inmersivas con modelos 3D se presupuestan según el contenido.` },
+        { q: "¿Cuánto cuesta?", a: costEs(`Una app nativa de visionOS parte de ${es(PRICES.vision)} + IVA. Las experiencias inmersivas con modelos 3D se presupuestan según el contenido.`, "Depende del tipo de experiencia (ventanas, volúmenes o espacios inmersivos) y del contenido 3D. Tras la primera llamada recibes un presupuesto cerrado.") },
         { q: "¿Mi app de iPad ya funciona en Vision Pro?", a: "Muchas apps de iPhone y iPad pueden ejecutarse en Vision Pro como apps compatibles, en una ventana plana. Una versión nativa de visionOS aprovecha el cristal, la profundidad y el 3D." },
         { q: "¿Tenéis algo publicado para Vision Pro?", a: "Sí. DuviTricky, un tres en raya espacial, está en la App Store para Apple Vision Pro." },
         { q: "¿Necesito tener un Vision Pro?", a: "No. Te enseñamos el avance en vídeo y en sesiones, y lo pruebas en un dispositivo cuando esté listo." },
@@ -592,7 +596,7 @@ export const servicePages = [
       ],
       demoCaption: "DuviTricky: our tic-tac-toe game, live on the App Store for Vision Pro.",
       faqs: [
-        { q: "How much does it cost?", a: `A native visionOS app starts at ${us(PRICES.vision)}. Immersive experiences with 3D models are quoted based on the content.` },
+        { q: "How much does it cost?", a: costEn(`A native visionOS app starts at ${us(PRICES.vision)}. Immersive experiences with 3D models are quoted based on the content.`, "It depends on the type of experience (windows, volumes or immersive spaces) and the 3D content. After the first call you get a fixed quote.") },
         { q: "Does my iPad app already work on Vision Pro?", a: "Many iPhone and iPad apps can run on Vision Pro as compatible apps, in a flat window. A native visionOS version makes use of glass, depth and 3D." },
         { q: "Do you have anything live for Vision Pro?", a: "Yes. DuviTricky, a spatial tic-tac-toe, is on the App Store for Apple Vision Pro." },
         { q: "Do I need to own a Vision Pro?", a: "No. We show you progress on video and in sessions, and you try it on a device when it's ready." },
@@ -641,7 +645,7 @@ export const servicePages = [
       ],
       demoCaption: "",
       faqs: [
-        { q: "¿Cuánto cuesta?", a: `Los planes empiezan en ${es(PRICES.maintenance)} + IVA. El importe depende del tamaño de la app y de las horas de mejora que quieras cada mes.` },
+        { q: "¿Cuánto cuesta?", a: costEs(`Los planes empiezan en ${es(PRICES.maintenance)} + IVA. El importe depende del tamaño de la app y de las horas de mejora que quieras cada mes.`, "Una cuota mensual que depende del tamaño de la app y de las horas de mejora que quieras cada mes. La conoces antes de empezar y puedes cancelarla cuando quieras.") },
         { q: "¿Podéis mantener una app que no hicisteis?", a: "Sí. Empezamos con una auditoría para conocer el proyecto y después entra en el plan mensual." },
         { q: "¿Qué pasa si necesito algo grande?", a: "Las funciones grandes se presupuestan aparte, con el mismo equipo que ya conoce tu app." },
         { q: "¿Qué ocurre en septiembre con el nuevo iOS?", a: "Probamos tu app con las betas de iOS durante el verano para llegar al lanzamiento con los cambios ya hechos." },
@@ -676,7 +680,7 @@ export const servicePages = [
       ],
       demoCaption: "",
       faqs: [
-        { q: "How much does it cost?", a: `Plans start at ${us(PRICES.maintenance)}. The amount depends on the size of the app and the improvement hours you want each month.` },
+        { q: "How much does it cost?", a: costEn(`Plans start at ${us(PRICES.maintenance)}. The amount depends on the size of the app and the improvement hours you want each month.`, "A monthly fee based on the size of the app and the improvement hours you want each month. You know it before we start, and you can cancel anytime.") },
         { q: "Can you maintain an app you didn't build?", a: "Yes. We start with an audit to learn the project and then it moves into the monthly plan." },
         { q: "What if I need something big?", a: "Big features are quoted separately, with the same team that already knows your app." },
         { q: "What happens in September with the new iOS?", a: "We test your app with the iOS betas over the summer so the changes are ready at launch." },
@@ -725,7 +729,7 @@ export const servicePages = [
       ],
       demoCaption: "",
       faqs: [
-        { q: "¿Cuánto cuesta?", a: `Una pasada completa de QA con informe de bugs parte de ${es(PRICES.qa)} + IVA. Si quieres QA antes de cada versión, lo incluimos en un plan mensual.` },
+        { q: "¿Cuánto cuesta?", a: costEs(`Una pasada completa de QA con informe de bugs parte de ${es(PRICES.qa)} + IVA. Si quieres QA antes de cada versión, lo incluimos en un plan mensual.`, "Una pasada completa de QA con informe de bugs tiene un precio cerrado según el tamaño de la app. Si quieres QA antes de cada versión, lo incluimos en un plan mensual.") },
         { q: "¿Arregláis también los bugs que encontráis?", a: "Sí. Te entregamos el informe para tu equipo o los corregimos nosotros, como prefieras." },
         { q: "¿Probáis apps hechas en React Native o Flutter?", a: "Sí. Las pruebas manuales y las automáticas de interfaz con XCUITest funcionan con cualquier app de iOS, esté hecha como esté hecha." },
         { q: "¿Qué necesitáis para empezar?", a: "Una build en TestFlight y, si hay que automatizar, acceso al repositorio. Firmamos NDA si lo necesitas." },
@@ -759,7 +763,7 @@ export const servicePages = [
       ],
       demoCaption: "",
       faqs: [
-        { q: "How much does it cost?", a: `A full QA pass with a bug report starts at ${us(PRICES.qa)}. If you want QA before every release, we include it in a monthly plan.` },
+        { q: "How much does it cost?", a: costEn(`A full QA pass with a bug report starts at ${us(PRICES.qa)}. If you want QA before every release, we include it in a monthly plan.`, "A full QA pass with a bug report has a fixed price based on the size of the app. If you want QA before every release, we include it in a monthly plan.") },
         { q: "Do you also fix the bugs you find?", a: "Yes. We hand the report to your team or fix the bugs ourselves, whichever you prefer." },
         { q: "Do you test React Native or Flutter apps?", a: "Yes. Manual testing and automated UI tests with XCUITest work with any iOS app, however it was built." },
         { q: "What do you need to start?", a: "A TestFlight build and, for automation, access to the repository. We sign an NDA if you need one." },
@@ -807,7 +811,7 @@ export const servicePages = [
       ],
       demoCaption: "",
       faqs: [
-        { q: "¿Cuánto cuesta?", a: `La auditoría parte de ${es(PRICES.accessibility)} + IVA e incluye un informe priorizado. Con él te damos un presupuesto cerrado para las correcciones.` },
+        { q: "¿Cuánto cuesta?", a: costEs(`La auditoría parte de ${es(PRICES.accessibility)} + IVA e incluye un informe priorizado. Con él te damos un presupuesto cerrado para las correcciones.`, "La auditoría tiene un precio cerrado e incluye un informe priorizado. Con él te damos un presupuesto cerrado para las correcciones.") },
         { q: "¿Mi empresa está obligada?", a: "Sí, si das servicios a consumidores en sectores como comercio electrónico, banca, transporte o telecomunicaciones. Solo quedan fuera las microempresas de servicios (menos de 10 empleados y menos de 2 millones de euros de facturación). En la primera llamada revisamos tu caso." },
         { q: "¿Desde cuándo se aplica?", a: "La Ley 11/2023, que traslada la directiva europea de accesibilidad, se aplica con carácter general desde el 28 de junio de 2025." },
         { q: "¿Basta con cumplir WCAG?", a: "No del todo. La norma de referencia, EN 301 549, incluye WCAG 2.1 AA y añade requisitos propios de las apps, como que los lectores de pantalla entiendan los controles personalizados." },
@@ -841,7 +845,7 @@ export const servicePages = [
       ],
       demoCaption: "",
       faqs: [
-        { q: "How much does it cost?", a: `The audit starts at ${us(PRICES.accessibility)} and includes a prioritized report. Based on it, you get a fixed quote for the fixes.` },
+        { q: "How much does it cost?", a: costEn(`The audit starts at ${us(PRICES.accessibility)} and includes a prioritized report. Based on it, you get a fixed quote for the fixes.`, "The audit has a fixed price and includes a prioritized report. Based on it, you get a fixed quote for the fixes.") },
         { q: "Is my company required to comply?", a: "Yes, if you provide consumer services in sectors such as e-commerce, banking, transport or telecoms. Only service microenterprises (fewer than 10 employees and under €2 million in turnover) are exempt. We review your case on the first call." },
         { q: "Since when does it apply?", a: "Spain's Law 11/2023, which transposes the European Accessibility Act, generally applies since 28 June 2025." },
         { q: "Is meeting WCAG enough?", a: "Not quite. The reference standard, EN 301 549, includes WCAG 2.1 AA and adds app-specific requirements, such as screen readers understanding custom controls." },
@@ -886,7 +890,7 @@ export const servicePages = [
       ],
       demoCaption: "",
       faqs: [
-        { q: "¿Cuánto cuesta?", a: `Desde ${es(PRICES.update)} + IVA. Depende del tiempo que lleve la app sin actualizarse y de sus dependencias: tras el diagnóstico te damos un precio cerrado.` },
+        { q: "¿Cuánto cuesta?", a: costEs(`Desde ${es(PRICES.update)} + IVA. Depende del tiempo que lleve la app sin actualizarse y de sus dependencias: tras el diagnóstico te damos un precio cerrado.`, "Depende del tiempo que lleve la app sin actualizarse y de sus dependencias: tras el diagnóstico te damos un precio cerrado.") },
         { q: "¿Mi app dejará de funcionar si no la actualizo?", a: "Las apps publicadas siguen funcionando, pero cualquier actualización tiene que compilarse con Xcode 26 y el SDK de iOS 26. Si mañana necesitas arreglar algo urgente, no podrás publicarlo sin hacer antes este cambio." },
         { q: "¿Seguirá funcionando en iPhone antiguos?", a: "Sí. El SDK con el que se compila no decide desde qué versión de iOS funciona tu app: eso lo elegimos contigo." },
         { q: "¿Y si la app está hecha en React Native o Flutter?", a: "También podemos actualizarla, y te decimos con honestidad si compensa seguir con ese framework o pasarla a Swift nativo." },
@@ -920,7 +924,7 @@ export const servicePages = [
       ],
       demoCaption: "",
       faqs: [
-        { q: "How much does it cost?", a: `From ${us(PRICES.update)}. It depends on how long the app has gone without updates and on its dependencies: after the diagnosis you get a fixed price.` },
+        { q: "How much does it cost?", a: costEn(`From ${us(PRICES.update)}. It depends on how long the app has gone without updates and on its dependencies: after the diagnosis you get a fixed price.`, "It depends on how long the app has gone without updates and on its dependencies: after the diagnosis you get a fixed price.") },
         { q: "Will my app stop working if I don't update it?", a: "Published apps keep working, but any update must be built with Xcode 26 and the iOS 26 SDK. If you need an urgent fix tomorrow, you won't be able to ship it without this change first." },
         { q: "Will it still work on older iPhones?", a: "Yes. The SDK you build with doesn't decide the minimum iOS version your app supports: we choose that with you." },
         { q: "What if the app is built with React Native or Flutter?", a: "We can update it too, and we'll tell you honestly whether it's worth staying on that framework or moving to native Swift." },
@@ -965,7 +969,7 @@ export const servicePages = [
       demoCaption: "",
       faqs: [
         { q: "¿Firmáis NDA?", a: "Sí, antes de ver cualquier detalle del proyecto o del cliente." },
-        { q: "¿Cómo se factura?", a: `Desde ${es(PRICES.agency)} + IVA, por horas o por sprint, siempre con presupuesto previo aprobado por tu agencia.` },
+        { q: "¿Cómo se factura?", a: costEs(`Desde ${es(PRICES.agency)} + IVA, por horas o por sprint, siempre con presupuesto previo aprobado por tu agencia.`, "Por horas o por sprint, con tarifa para agencias que te damos en la primera llamada, y siempre con presupuesto previo aprobado por tu agencia.") },
         { q: "¿Nos ayudáis con la preventa?", a: "Sí. Estimamos y redactamos la parte técnica de tus propuestas para que ganes el proyecto." },
         { q: "¿Hablaréis con nuestro cliente?", a: "Solo si tú lo pides. Por defecto, todo pasa por tu agencia." },
       ],
@@ -999,7 +1003,7 @@ export const servicePages = [
       demoCaption: "",
       faqs: [
         { q: "Do you sign NDAs?", a: "Yes, before seeing any details of the project or client." },
-        { q: "How is it billed?", a: `From ${us(PRICES.agency)}, hourly or per sprint, always with an upfront quote approved by your agency.` },
+        { q: "How is it billed?", a: costEn(`From ${us(PRICES.agency)}, hourly or per sprint, always with an upfront quote approved by your agency.`, "Hourly or per sprint, at an agency rate we share on the first call, always with an upfront quote approved by your agency.") },
         { q: "Do you help with pre-sales?", a: "Yes. We estimate and write the technical part of your proposals so you win the project." },
         { q: "Will you talk to our client?", a: "Only if you ask. By default, everything goes through your agency." },
       ],
@@ -1042,7 +1046,7 @@ export const servicePages = [
       ],
       demoCaption: "",
       faqs: [
-        { q: "¿Cuánto cuesta?", a: `Desde ${es(PRICES.hourly)} + IVA, por horas o por sprint, siempre con una estimación previa que apruebas tú.` },
+        { q: "¿Cuánto cuesta?", a: costEs(`Desde ${es(PRICES.hourly)} + IVA, por horas o por sprint, siempre con una estimación previa que apruebas tú.`, "Por horas o por sprint, siempre con una estimación previa que apruebas tú. La tarifa te la damos en la primera llamada.") },
         { q: "¿Trabajáis sobre código que no hicisteis?", a: "Sí, es lo habitual. Empezamos revisando el código y la forma de trabajar de tu equipo para encajar desde el primer día." },
         { q: "¿Trabajáis en remoto?", a: "Sí, en remoto desde España, en español o en inglés." },
         { q: "¿En qué se diferencia de la marca blanca para agencias?", a: "En la marca blanca trabajamos para los clientes de tu agencia sin aparecer. Aquí reforzamos el equipo de tu propia empresa." },
@@ -1076,7 +1080,7 @@ export const servicePages = [
       ],
       demoCaption: "",
       faqs: [
-        { q: "How much does it cost?", a: `From ${us(PRICES.hourly)}, hourly or per sprint, always with an upfront estimate you approve.` },
+        { q: "How much does it cost?", a: costEn(`From ${us(PRICES.hourly)}, hourly or per sprint, always with an upfront estimate you approve.`, "Hourly or per sprint, always with an upfront estimate you approve. We share the rate on the first call.") },
         { q: "Do you work on code you didn't write?", a: "Yes, that's the norm. We start by reviewing the code and how your team works so we fit in from day one." },
         { q: "Do you work remotely?", a: "Yes, remotely from Spain, in Spanish or English." },
         { q: "How is this different from white-label for agencies?", a: "With white-label we work for your agency's clients without appearing. Here we strengthen your own company's team." },

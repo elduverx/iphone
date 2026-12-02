@@ -1,7 +1,7 @@
 // Contenido de la web. Todo texto visible va como { es, en }.
 // Los valores marcados con TODO son placeholders: reemplázalos por los reales.
 
-import { BRAND_NAME, ONLINE_PAYMENTS, SITE_URL } from "./site";
+import { BRAND_NAME, ONLINE_PAYMENTS, SHOW_PRICES, SITE_URL } from "./site";
 
 export const onlinePayments = ONLINE_PAYMENTS;
 import { getServicePage } from "../content/services";
@@ -35,7 +35,7 @@ export const tracking = {
 // Navegación: `to` con "/#" va a una sección de la home; el resto son páginas
 export const navLists = [
   { id: "servicios", to: "/servicios", label: { es: "Servicios", en: "Services" } },
-  { id: "precios", to: "/precios", label: { es: "Precios", en: "Pricing" } },
+  { id: "precios", to: "/precios", label: { es: "Precios", en: "Pricing" }, prices: true }, // solo donde se publican precios
   { id: "apps", to: "/#apps", label: { es: "Apps", en: "Apps" } },
   { id: "casos", to: "/casos", label: { es: "Proyectos", en: "Projects" } },
   { id: "proceso", to: "/#proceso", label: { es: "Proceso", en: "Process" } },
@@ -83,7 +83,7 @@ export const apps = [
     name: "Chispa",
     tagline: { es: ["Chispa.", "Tu mascota virtual", "en el iPhone y en la muñeca."], en: ["Chispa.", "A virtual pet", "on iPhone and on your wrist."] },
     platforms: ["iPhone", "iPad", "Apple Watch"],
-    appStoreUrl: "",
+    appStoreUrl: "https://apps.apple.com/es/app/chispa-mascota-del-reloj/id6838738848",
     video: "/assets/apps/chispa/preview.mp4",
     poster: "/assets/apps/chispa/poster.jpg",
     videoDuration: 6,
@@ -105,7 +105,7 @@ export const apps = [
     name: "Comforta",
     tagline: { es: ["Comforta.", "Traslados privados en Valencia", "reservados en un toque."], en: ["Comforta.", "Private transfers in Valencia", "booked in one tap."] },
     platforms: ["iPhone", "iPad"],
-    appStoreUrl: "",
+    appStoreUrl: "https://apps.apple.com/es/app/comforta-traslados-valencia/id6803968773",
     video: "/assets/apps/comforta/preview.mp4",
     poster: "/assets/apps/comforta/poster.jpg",
     videoDuration: 6,
@@ -157,7 +157,6 @@ export const apps = [
 
 export const APP_STORE_DEVELOPER_URL = "https://apps.apple.com/es/developer/duverney-muriel/id1861505676";
 
-// Apps publicadas en la App Store (datos de la ficha oficial). `client`: hecha para un cliente
 // iPhone 3D de la portada (AppsInHand): capturas reales en public/assets/3d/screens
 export const phoneApps = [
   { id: "comforta", name: "Comforta", screen: "/assets/3d/screens/comforta.jpg", caption: { es: "Traslados privados en Valencia", en: "Private transfers in Valencia" } },
@@ -172,6 +171,9 @@ export const phoneColors = [
   { id: "black", hex: "#3A3B3D", label: { es: "Titanio negro", en: "Black titanium" } },
 ];
 
+// Apps publicadas en la App Store (datos de la ficha oficial). `client`: hecha para un cliente.
+// Primero los proyectos para empresas. Con las `featured` (dos columnas) en este orden, la cuadrícula de 3 columnas
+// de AppStoreApps queda en 5 filas completas.
 export const publishedApps = [
   {
     id: "tipson",
@@ -187,6 +189,42 @@ export const publishedApps = [
     price: { es: "Gratis", en: "Free" },
   },
   {
+    id: "comforta",
+    name: "Comforta",
+    client: true,
+    url: "https://apps.apple.com/es/app/comforta-traslados-valencia/id6803968773",
+    icon: "/assets/apps/store/comforta.jpg",
+    category: { es: "Viajes", en: "Travel" },
+    tagline: { es: "Traslados privados en Valencia: reserva con precio cerrado, chófer en directo y Apple Pay.", en: "Private transfers in Valencia: fixed-price booking, live driver tracking and Apple Pay." },
+    platforms: ["iPhone", "iPad"],
+    caseSlug: "comforta",
+    rating: 5,
+    price: { es: "Gratis", en: "Free" },
+  },
+  {
+    id: "moverscan",
+    name: "Mover Scan",
+    url: "https://apps.apple.com/es/app/mover-scan-moving-estimates/id6840515457",
+    icon: "/assets/apps/store/moverscan.jpg",
+    category: { es: "Negocios", en: "Business" },
+    tagline: { es: "Presupuestos para empresas de mudanzas: escaneo LiDAR de la casa, inventario, reserva y factura con su marca.", en: "Estimates for moving companies: LiDAR room scans, inventory, booking and branded invoices." },
+    platforms: ["iPhone", "iPad"],
+    servicePage: "digitalizacion-empresas",
+    featured: { image: "/assets/apps/moverscan/featured.jpg", position: "50% 50%" },
+    price: { es: "Gratis", en: "Free" },
+  },
+  {
+    id: "obraproof",
+    name: "ObraProof",
+    url: "https://apps.apple.com/es/app/obraproof-partes-de-trabajo/id6840631866",
+    icon: "/assets/apps/store/obraproof.jpg",
+    category: { es: "Productividad", en: "Productivity" },
+    tagline: { es: "Partes de trabajo para obras y reformas: fotos, firma del cliente y PDF en menos de 2 minutos, sin conexión.", en: "Job site reports for construction and renovation: photos, client signature and a PDF in under 2 minutes, offline." },
+    platforms: ["iPhone", "iPad"],
+    servicePage: "digitalizacion-empresas",
+    price: { es: "Gratis", en: "Free" },
+  },
+  {
     id: "duvifit",
     name: "DuviFit",
     url: "https://apps.apple.com/es/app/duvifit/id6761272248",
@@ -199,14 +237,25 @@ export const publishedApps = [
     price: { es: "Gratis", en: "Free" },
   },
   {
-    id: "duvy",
-    name: "Duvy",
-    url: "https://apps.apple.com/es/app/duvy/id6759988380",
-    icon: "/assets/apps/store/duvy.jpg",
-    category: { es: "Negocios", en: "Business" },
-    tagline: { es: "Controla cobros pendientes, gastos y ahorro.", en: "Track pending payments, expenses and savings." },
-    platforms: ["iPhone", "iPad"],
-    rating: 5,
+    id: "chispa",
+    name: "Chispa",
+    url: "https://apps.apple.com/es/app/chispa-mascota-del-reloj/id6838738848",
+    icon: "/assets/apps/store/chispa.jpg",
+    category: { es: "Juegos", en: "Games" },
+    tagline: { es: "Mascota virtual para iPhone, iPad y Apple Watch: 8 mascotas que cuidar y coleccionar.", en: "A cozy virtual pet for iPhone, iPad and Apple Watch: 8 pets to care for and collect." },
+    platforms: ["iPhone", "iPad", "Apple Watch"],
+    caseSlug: "chispa",
+    price: { es: "Gratis", en: "Free" },
+  },
+  {
+    id: "secondmind",
+    name: "Second Mind",
+    url: "https://apps.apple.com/es/app/segunda-nota/id6840683652",
+    icon: "/assets/apps/store/secondmind.jpg",
+    category: { es: "Productividad", en: "Productivity" },
+    tagline: { es: "Captura ideas desde el Apple Watch en menos de 3 segundos; el iPhone las transcribe y las etiqueta.", en: "Capture ideas from Apple Watch in under 3 seconds; your iPhone transcribes and tags them." },
+    platforms: ["iPhone", "iPad", "Apple Watch"],
+    servicePage: "desarrollo-apple-watch",
     price: { es: "Gratis", en: "Free" },
   },
   {
@@ -220,6 +269,17 @@ export const publishedApps = [
     servicePage: "desarrollo-vision-pro",
     featured: { vision: true },
     price: { es: "1,99 €", en: "€1.99" },
+  },
+  {
+    id: "duvy",
+    name: "Duvy",
+    url: "https://apps.apple.com/es/app/duvy/id6759988380",
+    icon: "/assets/apps/store/duvy.jpg",
+    category: { es: "Negocios", en: "Business" },
+    tagline: { es: "Controla cobros pendientes, gastos y ahorro.", en: "Track pending payments, expenses and savings." },
+    platforms: ["iPhone", "iPad"],
+    rating: 5,
+    price: { es: "Gratis", en: "Free" },
   },
   {
     id: "hazte-viral",
@@ -283,7 +343,7 @@ export const portfolio = [
   },
   {
     id: "chispa", caseSlug: "chispa", name: "Chispa", categories: ["games", "watch", "iphone"], platforms: ["iPhone", "iPad", "Apple Watch"],
-    image: "/assets/apps/chispa/poster.jpg", icon: "/assets/apps/chispa/icon.png",
+    image: "/assets/apps/chispa/poster.jpg", icon: "/assets/apps/chispa/icon.png", appStoreUrl: store("chispa").url,
     summary: { es: "Mascota virtual para iPhone y Apple Watch: 8 mascotas, 5 habitaciones y minijuegos en la muñeca.", en: "A virtual pet for iPhone and Apple Watch: 8 pets, 5 rooms and mini-games on your wrist." },
   },
   {
@@ -297,14 +357,29 @@ export const portfolio = [
     summary: { es: "Rutinas y progreso en el gimnasio, con un agente de IA y app para Apple Watch.", en: "Gym routines and progress, with an AI agent and an Apple Watch app." },
   },
   {
+    id: "secondmind", name: "Second Mind", categories: ["watch", "iphone"], platforms: ["Apple Watch", "iPhone", "iPad"],
+    image: "/assets/apps/secondmind/poster.jpg", icon: store("secondmind").icon, appStoreUrl: store("secondmind").url,
+    summary: { es: "Notas de voz desde la muñeca: un toque en la complicación, transcripción en el iPhone sin conexión y etiquetas automáticas.", en: "Voice notes from your wrist: one tap on the complication, offline transcription on iPhone and automatic tags." },
+  },
+  {
     id: "comforta", caseSlug: "comforta", name: "Comforta", categories: ["iphone"], platforms: ["iPhone", "iPad"], client: true,
-    image: "/assets/apps/comforta/poster.jpg", icon: "/assets/apps/comforta/icon.png",
+    image: "/assets/apps/comforta/poster.jpg", icon: "/assets/apps/comforta/icon.png", appStoreUrl: store("comforta").url,
     summary: { es: "Traslados privados en Valencia: reserva con precio cerrado, chófer en directo en el mapa y pago con Apple Pay.", en: "Private transfers in Valencia: fixed-price booking, live driver tracking and Apple Pay." },
   },
   {
     id: "abogadoapp", caseSlug: "abogadoapp", name: "AbogadoApp", categories: ["iphone"], platforms: ["iPhone"], client: true,
     image: "/assets/apps/abogadoapp/poster.jpg", icon: "/assets/apps/abogadoapp/icon.png",
     summary: { es: "Apps de marca blanca para despachos de abogados: citas, expedientes, documentos y pagos.", en: "White-label apps for law firms: appointments, case files, documents and payments." },
+  },
+  {
+    id: "moverscan", name: "Mover Scan", categories: ["iphone"], platforms: ["iPhone", "iPad"],
+    image: "/assets/apps/moverscan/poster.jpg", icon: store("moverscan").icon, appStoreUrl: store("moverscan").url,
+    summary: { es: "Para empresas de mudanzas: escaneo LiDAR de la casa, inventario, presupuesto, reserva y factura con su marca, desde el iPhone.", en: "For moving companies: LiDAR room scans, inventory, estimate, booking and branded invoice, all from the iPhone." },
+  },
+  {
+    id: "obraproof", name: "ObraProof", categories: ["iphone"], platforms: ["iPhone", "iPad"],
+    icon: store("obraproof").icon, appStoreUrl: store("obraproof").url,
+    summary: { es: "Partes de trabajo para construcción, reformas y mantenimiento: fotos de antes y después, firma del cliente y PDF, sin conexión.", en: "Job reports for construction, renovation and maintenance: before and after photos, client signature and PDF, offline." },
   },
   {
     id: "tipson-scan", name: "Tipson Scan", categories: ["iphone"], platforms: ["iPhone", "iPad"], client: true,
@@ -327,9 +402,8 @@ export const portfolio = [
   })),
 ];
 
-// Precios "desde" públicos por idioma: euros en español (España) y dólares en inglés (USA/UK).
-// Pon false en un idioma para ocultarlos en ese mercado (queda "presupuesto tras la llamada").
-export const showPrices = { es: true, en: true };
+// Precios "desde" públicos por idioma: se activan en SHOW_PRICES (constants/site.js)
+export const showPrices = SHOW_PRICES;
 
 // Servicios de la home. Cada uno lleva a su página (/servicios/<page>), que sirve de landing para su campaña;
 // el precio sale de esa página. `featured` ocupa dos columnas; el orden está pensado para que las filas
@@ -502,8 +576,12 @@ export const faqs = [
   {
     q: { es: "¿Cuánto cuesta una app?", en: "How much does an app cost?" },
     a: {
-      es: `Un MVP para iPhone y iPad parte de ${formatPrice(appPrice, "es")} + IVA. El precio final depende del alcance, las integraciones y las plataformas: tras una primera llamada gratuita recibes un presupuesto cerrado por fases, sin sorpresas.`,
-      en: `An iPhone and iPad MVP starts at ${formatPrice(appPrice, "en")}. The final price depends on scope, integrations and platforms: after a free first call you get a fixed, phased quote with no surprises.`,
+      es: SHOW_PRICES.es
+        ? `Un MVP para iPhone y iPad parte de ${formatPrice(appPrice, "es")} + IVA. El precio final depende del alcance, las integraciones y las plataformas: tras una primera llamada gratuita recibes un presupuesto cerrado por fases, sin sorpresas.`
+        : "Depende del alcance, las integraciones y las plataformas, así que no trabajamos con tarifas de catálogo. Tras una primera llamada gratuita recibes un presupuesto cerrado por fases, sin sorpresas.",
+      en: SHOW_PRICES.en
+        ? `An iPhone and iPad MVP starts at ${formatPrice(appPrice, "en")}. The final price depends on scope, integrations and platforms: after a free first call you get a fixed, phased quote with no surprises.`
+        : "It depends on scope, integrations and platforms, so we don't work from a rate card. After a free first call you get a fixed, phased quote with no surprises.",
     },
   },
   {
@@ -622,6 +700,16 @@ export const needs = [
   { value: "new-app", label: { es: "Una app nueva", en: "A new app" } },
   { value: "fix-app", label: { es: "Mejorar o arreglar mi app", en: "Improve or fix my app" } },
   { value: "other", label: { es: "Otra cosa", en: "Something else" } },
+];
+
+// Presupuesto aproximado del formulario (opcional): euros en español, dólares en inglés (USA/UK).
+// Sirve para saber antes de la llamada qué tipo de proyecto es. Los textos del email están en api/contact.js
+export const budgets = [
+  { value: "xs", label: { es: "Menos de 3.000 €", en: "Under $5,000" } },
+  { value: "s", label: { es: "3.000 – 10.000 €", en: "$5,000 – $15,000" } },
+  { value: "m", label: { es: "10.000 – 25.000 €", en: "$15,000 – $40,000" } },
+  { value: "l", label: { es: "Más de 25.000 €", en: "Over $40,000" } },
+  { value: "unknown", label: { es: "Aún no lo sé", en: "Not sure yet" } },
 ];
 
 export const footerLinks = [

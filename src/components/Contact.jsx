@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { useGSAP } from '@gsap/react'
 import { animateWithGsap } from '../utils/animations';
-import { contact, needs } from '../constants';
+import { budgets, contact, needs } from '../constants';
 import { whatsappUrl } from '../utils';
 import { getAttribution, trackLead } from '../utils/tracking';
 import { useLanguage } from '../i18n/LanguageContext';
@@ -35,7 +35,9 @@ const Contact = ({ defaultNeed = '' }) => {
 
   useGSAP(() => {
     animateWithGsap('#contact_title', { y: 0, opacity: 1 })
-    animateWithGsap('.g_contact', { y: 0, opacity: 1, duration: 1, stagger: 0.15, ease: 'power2.inOut' })
+    // aparece una vez y se queda: el disparador es el primer bloque (los canales), y en móvil, con una sola
+    // columna, sale por arriba mientras el visitante rellena el formulario; con "reverse" el formulario se borraba
+    animateWithGsap('.g_contact', { y: 0, opacity: 1, duration: 1, stagger: 0.15, ease: 'power2.inOut' }, { toggleActions: 'play none none none' })
   }, []);
 
   // Lo envía la función /api/contact (Nodemailer) a nuestro buzón, con la página y la campaña de origen
@@ -59,7 +61,7 @@ const Contact = ({ defaultNeed = '' }) => {
         body: JSON.stringify(payload),
       });
       if (!response.ok) throw new Error(response.statusText);
-      trackLead({ need: payload.need });
+      trackLead({ need: payload.need, ...(payload.budget && { budget: payload.budget }) });
       form.reset();
       setNeed('');
       setStatus('success');
@@ -155,6 +157,21 @@ const Contact = ({ defaultNeed = '' }) => {
                     })}
                   </div>
                 </fieldset>
+
+                <label className="field">
+                  <span>{t('contact.budget')} <span className="font-normal text-gray">{t('contact.optional')}</span></span>
+                  <span className="relative block">
+                    <select name="budget" defaultValue="" className="input appearance-none pr-12 cursor-pointer">
+                      <option value="">{t('contact.budgetPlaceholder')}</option>
+                      {budgets.map((option) => (
+                        <option key={option.value} value={option.value}>{tr(option.label)}</option>
+                      ))}
+                    </select>
+                    <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" className="pointer-events-none absolute right-4 top-1/2 -translate-y-1/2 text-gray">
+                      <path d="M6 9l6 6 6-6" />
+                    </svg>
+                  </span>
+                </label>
 
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                   <label className="field">

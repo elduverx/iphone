@@ -5,6 +5,11 @@ import { ATTRIBUTION, detailsHtml, escapeHtml, getTransporter, isEmail, line, ma
 // a tu buzón por SMTP con Nodemailer (configuración en api/_lib/mail.js).
 
 const NEEDS = { 'new-app': 'App nueva', 'fix-app': 'Mejorar o arreglar una app', other: 'Otra cosa' };
+// presupuesto aproximado (opcional): rangos en euros en la web en español y en dólares en la inglesa (ver `budgets` en src/constants)
+const BUDGETS = {
+  es: { xs: 'Menos de 3.000 €', s: '3.000 – 10.000 €', m: '10.000 – 25.000 €', l: 'Más de 25.000 €', unknown: 'Aún no lo sabe' },
+  en: { xs: 'Menos de 5.000 $', s: '5.000 – 15.000 $', m: '15.000 – 40.000 $', l: 'Más de 40.000 $', unknown: 'Aún no lo sabe' },
+};
 // un humano tarda más que esto en rellenar el formulario; los bots lo envían al instante
 const MIN_FILL_MS = 1500;
 
@@ -41,9 +46,13 @@ export default async function handler(req, res) {
     return res.status(500).json({ ok: false, error: 'config' });
   }
 
-  const need = NEEDS[body.need] ?? NEEDS.other;
+  const need = Object.hasOwn(NEEDS, body.need) ? NEEDS[body.need] : NEEDS.other;
+  // solo valores conocidos: lo que llega del navegador no se mete tal cual en el asunto
+  const budgets = Object.hasOwn(BUDGETS, body.language) ? BUDGETS[body.language] : BUDGETS.es;
+  const budget = Object.hasOwn(budgets, body.budget) ? budgets[body.budget] : '';
   const details = [
     ['Necesidad', need],
+    ['Presupuesto', budget],
     ['Idioma', line(body.language, 5)],
     ['Página', line(body.page)],
     ...ATTRIBUTION.map((key) => [key, line(body[key])]),
@@ -62,7 +71,7 @@ export default async function handler(req, res) {
       to: setup.recipient,
       // al darle a "Responder" le escribes directamente al cliente
       replyTo: { name, address: email },
-      subject: `${BRAND_NAME} · ${name} · ${need}`,
+      subject: [BRAND_NAME, name, need, budget].filter(Boolean).join(' · '),
       text: plain,
       html,
     });

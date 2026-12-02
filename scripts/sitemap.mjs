@@ -1,7 +1,7 @@
 // Tras el build: genera sitemap.xml y robots.txt con el dominio de src/constants/site.js
 // y copia la página 404 a dist/404.html para el hosting.
 import { existsSync, copyFileSync, writeFileSync } from 'node:fs';
-import { ONLINE_PAYMENTS, SITE_URL } from '../src/constants/site.js';
+import { ONLINE_PAYMENTS, SHOW_PRICES, SITE_URL } from '../src/constants/site.js';
 import { servicePages } from '../src/content/services.js';
 import { casePages } from '../src/content/cases.js';
 import { localizePath } from '../src/i18n/paths.js';
@@ -11,7 +11,7 @@ const routes = [
   { path: '/', priority: '1.0' },
   { path: '/servicios', priority: '0.9' },
   ...servicePages.map((page) => ({ path: `/servicios/${page.slug}`, priority: '0.9' })),
-  { path: '/precios', priority: '0.9' },
+  ...(SHOW_PRICES.es && SHOW_PRICES.en ? [{ path: '/precios', priority: '0.9' }] : []),
   { path: '/casos', priority: '0.8' },
   ...casePages.map((page) => ({ path: `/casos/${page.slug}`, priority: '0.8' })),
   { path: '/aviso-legal', priority: '0.2' },
