@@ -11,7 +11,8 @@ export const ATTRIBUTION = ['landing', 'referrer', 'utm_source', 'utm_medium', '
 // una línea (sin saltos, para cabeceras como el asunto) y texto libre, ambos con tope de longitud
 export const line = (value, max = 300) => String(value ?? '').replace(/[\r\n]+/g, ' ').trim().slice(0, max);
 export const text = (value, max) => String(value ?? '').trim().slice(0, max);
-export const isEmail = (value) => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value);
+// sin comas, punto y coma, comillas dobles, paréntesis, corchetes ni <> : una sola dirección, nunca una lista
+export const isEmail = (value) => value.length <= 254 && /^[^\s@,;:<>"()[\]\\]+@[^\s@,;:<>"()[\]\\]+\.[^\s@,;:<>"()[\]\\]+$/.test(value);
 export const escapeHtml = (value) => String(value).replace(/[&<>"']/g, (char) => `&#${char.charCodeAt(0)};`);
 
 // Email de una variable de entorno tal como suele pegarse en Vercel: con espacios, entre comillas

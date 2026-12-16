@@ -31,3 +31,14 @@ services:
     ports:
       - "${APP_BIND:-127.0.0.1}:${APP_PORT:-3070}:3000"
     mem_limit: ${APP_MEM_LIMIT:-256m}
+    # Blindaje del contenedor: sin privilegios nuevos ni capacidades de Linux, sistema de ficheros de solo lectura
+    # (la app no escribe nada en disco) y tope de procesos y CPU para que un abuso no tumbe el resto del servidor.
+    read_only: true
+    tmpfs:
+      - /tmp:size=16m,noexec,nosuid
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+    pids_limit: 128
+    cpus: ${APP_CPUS:-1.0}

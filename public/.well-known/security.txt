@@ -1,0 +1,11 @@
+Contact: mailto:info@ioscraft.app
+Expires: 2027-12-16T00:00:00.000Z
+Preferred-Languages: es, en
+Canonical: https://ioscraft.app/.well-known/security.txt
+Policy: https://ioscraft.app/.well-known/security.txt
+
+# Vulnerability disclosure
+# Report security issues by email with the affected URL, steps to reproduce and the impact you observed.
+# Do not access, modify or download data that is not yours, and do not run denial-of-service or social-engineering tests.
+# We reply to every valid report. We do not run a paid bug bounty program and do not promise payment in advance;
+# we may acknowledge valid reports at our discretion.

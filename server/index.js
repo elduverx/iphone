@@ -12,7 +12,7 @@ import { fileURLToPath } from 'node:url';
 import contact from '../api/contact.js';
 import checkout from '../api/checkout.js';
 import { POST as stripeWebhook } from '../api/stripe-webhook.js';
-import { SHOW_PRICES } from '../src/constants/site.js';
+import { SHOW_PRICES, SITE_URL } from '../src/constants/site.js';
 
 const ROOT = fileURLToPath(new URL('../dist', import.meta.url));
 const PORT = Number(process.env.PORT) || 3000;
@@ -52,6 +52,93 @@ const cacheControl = (pathname, type) => {
   // vídeos, imágenes y modelos: un día en caché y revalidación en segundo plano durante una semana
   return 'public, max-age=86400, stale-while-revalidate=604800';
 };
+
+// ---------- Seguridad ----------
+
+// Cabeceras en todas las respuestas. La CSP deja pasar solo lo que la web usa: sus propios ficheros y, con
+// consentimiento de cookies, las etiquetas de Google, Meta y OpenAI (src/utils/tracking.js). 'unsafe-inline' en
+// script-src hace falta por el script de arranque del pre-render y el de Google; el resto de la política
+// (sin object, sin <base> ajeno, sin iframes propios, formularios solo hacia aquí) sigue protegiendo.
+const CSP = [
+  "default-src 'self'",
+  "script-src 'self' 'unsafe-inline' https://www.googletagmanager.com https://connect.facebook.net https://bzrcdn.openai.com",
+  "style-src 'self' 'unsafe-inline'",
+  "img-src 'self' data: blob: https:",
+  "media-src 'self' blob: data:",
+  "font-src 'self' data:",
+  "connect-src 'self' data: blob: https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com https://*.doubleclick.net https://www.google.com https://www.facebook.com https://connect.facebook.net https://*.openai.com",
+  "frame-src https://www.googletagmanager.com https://*.doubleclick.net https://www.facebook.com",
+  "worker-src 'self' blob:",
+  "object-src 'none'",
+  "base-uri 'self'",
+  "form-action 'self'",
+  "frame-ancestors 'none'",
+  'upgrade-insecure-requests',
+].join('; ');
+
+const SECURITY_HEADERS = {
+  'Content-Security-Policy': CSP,
+  'X-Content-Type-Options': 'nosniff',
+  'X-Frame-Options': 'DENY',
+  'Referrer-Policy': 'strict-origin-when-cross-origin',
+  'Permissions-Policy': 'camera=(), microphone=(), geolocation=(), payment=(), usb=()',
+  'Cross-Origin-Opener-Policy': 'same-origin',
+  'Strict-Transport-Security': 'max-age=31536000',
+};
+
+// IP del visitante. Delante va Caddy, que añade la IP real al final de X-Forwarded-For: se lee la última
+// entrada (la que puso él) y no la primera (la que podría haber inventado el cliente). En IPv6 se agrupa por /64.
+const clientIp = (req) => {
+  const forwarded = String(req.headers['x-forwarded-for'] ?? '').split(',').pop().trim();
+  const ip = forwarded || req.socket.remoteAddress || '?';
+  return ip.includes(':') && !ip.startsWith('::ffff:') ? ip.split(':').slice(0, 4).join(':') : ip;
+};
+
+// Límite de peticiones en memoria (ventana fija). Devuelve 0 si pasa, o los segundos que faltan para volver a intentarlo.
+const buckets = new Map();
+const MAX_BUCKETS = 20000;
+const hit = (key, max, windowMs) => {
+  const now = Date.now();
+  let bucket = buckets.get(key);
+  if (!bucket || bucket.reset <= now) {
+    if (buckets.size >= MAX_BUCKETS) buckets.clear();
+    bucket = { count: 0, reset: now + windowMs };
+    buckets.set(key, bucket);
+  }
+  bucket.count += 1;
+  return bucket.count <= max ? 0 : Math.max(1, Math.ceil((bucket.reset - now) / 1000));
+};
+setInterval(() => {
+  const now = Date.now();
+  for (const [key, bucket] of buckets) if (bucket.reset <= now) buckets.delete(key);
+}, 60_000).unref();
+
+const MINUTE = 60_000;
+const HOUR = 60 * MINUTE;
+// [ruta, método] → límites por IP (y, si lo lleva, uno global). Un lead real manda uno o dos mensajes: 5 por hora sobra.
+const LIMITS = {
+  'POST /api/contact': { max: 5, windowMs: HOUR, globalMax: 100 },
+  'POST /api/checkout': { max: 15, windowMs: 10 * MINUTE },
+  'GET /api/checkout': { max: 60, windowMs: 10 * MINUTE },
+  'POST /api/stripe-webhook': { max: 120, windowMs: MINUTE },
+};
+
+// Un navegador manda siempre Origin en los POST entre sitios: si no es esta web, se rechaza (evita que otra página
+// dispare el formulario o el pago desde el navegador de un visitante). Sin Origin (curl, servidores) lo frena el límite.
+const sameOrigin = (req) => {
+  const origin = req.headers.origin;
+  if (!origin) return true;
+  try {
+    const { host, hostname } = new URL(origin);
+    const site = new URL(SITE_URL).hostname;
+    return hostname === site || hostname === `www.${site}` || host === req.headers.host;
+  } catch {
+    return false;
+  }
+};
+
+// Ruta local segura para un Location: una sola barra al principio. Con "//evil.com" el navegador saltaría a otro sitio.
+const localPath = (value) => `/${value.replace(/^[/\\]+/, '')}`;
 
 // ---------- API ----------
 
@@ -129,6 +216,8 @@ const findFile = async (pathname) => {
     return null;
   }
   if (decoded.includes('\0')) return null;
+  // nada oculto (.env, .git…): solo /.well-known/ (security.txt)
+  if (decoded.split('/').some((part) => part.startsWith('.') && part !== '.well-known' && part !== '')) return null;
   const base = path.join(ROOT, decoded);
   if (base !== ROOT && !base.startsWith(ROOT + path.sep)) return null;
 
@@ -225,7 +314,7 @@ const serveStatic = async (req, res, url) => {
   if (clean.length > 1 && clean.endsWith('/')) clean = clean.replace(/\/+$/, '') || '/';
   if (clean !== pathname) {
     res.statusCode = 308;
-    res.setHeader('Location', clean + search);
+    res.setHeader('Location', localPath(clean) + search);
     return res.end();
   }
 
@@ -255,30 +344,51 @@ const serveStatic = async (req, res, url) => {
 
 // ---------- Servidor ----------
 
-const server = createServer(async (req, res) => {
-  res.setHeader('X-Content-Type-Options', 'nosniff');
-  try {
-    const url = new URL(req.url, `http://${req.headers.host ?? 'localhost'}`);
-    const api = API[url.pathname];
-    if (api) {
-      res.setHeader('Cache-Control', 'no-store');
-      return await api(req, res, url);
-    }
-    if (url.pathname.startsWith('/api/')) return sendJson(res, 404, { ok: false, error: 'not_found' });
-    return await serveStatic(req, res, url);
-  } catch (error) {
-    if (error instanceof TooLarge) {
-      if (!res.headersSent) {
-        res.setHeader('Connection', 'close');
-        sendJson(res, 413, { ok: false, error: 'too_large' });
+const server = createServer(
+  // contra conexiones lentas que acaparan el servidor (slowloris): cabeceras y cuerpo con tiempo, y cabeceras pequeñas
+  { maxHeaderSize: 16 * 1024, headersTimeout: 15_000, requestTimeout: 30_000, keepAliveTimeout: 5_000 },
+  async (req, res) => {
+    for (const [name, value] of Object.entries(SECURITY_HEADERS)) res.setHeader(name, value);
+    try {
+      const url = new URL(req.url, `http://${req.headers.host ?? 'localhost'}`);
+      const api = API[url.pathname];
+      if (api) {
+        res.setHeader('Cache-Control', 'no-store');
+        const limit = LIMITS[`${req.method} ${url.pathname}`];
+        if (limit) {
+          const wait =
+            hit(`${req.method} ${url.pathname} ${clientIp(req)}`, limit.max, limit.windowMs) ||
+            (limit.globalMax ? hit(`${req.method} ${url.pathname} *`, limit.globalMax, limit.windowMs) : 0);
+          if (wait) {
+            res.setHeader('Retry-After', String(wait));
+            return sendJson(res, 429, { ok: false, error: 'rate_limited' });
+          }
+        }
+        if (req.method === 'POST' && url.pathname !== '/api/stripe-webhook' && !sameOrigin(req)) {
+          return sendJson(res, 403, { ok: false, error: 'forbidden' });
+        }
+        return await api(req, res, url);
       }
-      return;
+      if (url.pathname.startsWith('/api/')) return sendJson(res, 404, { ok: false, error: 'not_found' });
+      return await serveStatic(req, res, url);
+    } catch (error) {
+      if (error instanceof TooLarge) {
+        if (!res.headersSent) {
+          res.setHeader('Connection', 'close');
+          sendJson(res, 413, { ok: false, error: 'too_large' });
+        }
+        // se corta la subida en cuanto se contesta, para no seguir recibiendo un cuerpo enorme
+        res.once('finish', () => req.destroy());
+        return;
+      }
+      console.error('[server] Error en', req.method, req.url, error);
+      if (!res.headersSent) sendJson(res, 500, { ok: false, error: 'server' });
+      else res.destroy();
     }
-    console.error('[server] Error en', req.method, req.url, error);
-    if (!res.headersSent) sendJson(res, 500, { ok: false, error: 'server' });
-    else res.destroy();
-  }
-});
+  },
+);
+// cierra las conexiones sin actividad (lectura muy lenta de un vídeo, por ejemplo)
+server.timeout = 120_000;
 
 server.listen(PORT, HOST, () => console.log(`[server] Swiftcraft en http://${HOST}:${PORT}`));
 
